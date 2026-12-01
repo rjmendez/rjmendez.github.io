@@ -10,7 +10,7 @@ tags:
   - BMA360
 ---
 
-On November 19 both tiles were sending eight channels at 3,000 packets per second with no gaps. Early on November 20 a snapshot of the hub's fleet feed showed **two arrays, two bearing rays, and zero fused tracks**. Each tile could say where a sound came from. Together they could not agree on where it was. This part is about how the audio gets from the tiles to that feed, and what the dashboard makes of it.
+On November 19 both tiles were sending eight channels at 3,000 packets per second with no gaps. Early on November 20 a snapshot of the hub's fleet feed showed **two arrays, two bearing rays, and zero fused tracks**. This part is about how the audio gets from the tiles to that feed, and what the dashboard makes of it.
 
 Everything here runs on the Brooklyn-3 cards' stock Dante output. It does not use the wire from Part 8.
 
@@ -32,7 +32,7 @@ A bridge per tile repacks the channels I select into 256-sample blocks, about 5.
 ![Timeline: a full 256-sample block, then a 240-sample block flushed short at index 1240 when a 16-sample packet is lost, then the next block starting at 1256 with gap_before set.](/images/bma/p09-reblock-light.svg){: .only-light}
 ![Timeline: a full 256-sample block, then a 240-sample block flushed short at index 1240 when a 16-sample packet is lost, then the next block starting at 1256 with gap_before set.](/images/bma/p09-reblock-dark.svg){: .only-dark}
 
-A supervisor runs one bridge per tile and restarts any that die. It reports packet arrival, nonzero audio and calibrated level as three separate things, because a stream can arrive perfectly and still be silent. On November 19 it read zero loss.
+A supervisor runs one bridge per tile and restarts any that die. It reports packet arrival, nonzero audio and level as three separate things, because a stream can arrive perfectly and still be silent. On November 19 it reported zero packet loss.
 
 On the WSL side the audio splits. A mono branch feeds BirdNET, and an analysis branch does levels, spectra and multichannel classification, gating on activity and logging each detection along with where it came from.
 
@@ -43,12 +43,10 @@ Direction is a third branch. With direction estimation on and a mic map configur
 
 Every record carries a sample index, an epoch, the registry's clock domain and quality flags. The stock stream has no PTP timestamp, so `t_ns` and `epoch_ns` are null, and a host wall time rides along only for class hints.
 
-That last detail is why nothing fused. The fleet feed says so itself:
+In the snapshot, both units were `clock_local` and zero tracks fused:
 
 ![Fleet feed at 2026-11-20 03:20:47 UTC: 2 rays, 2 per-array bearing tracks, 0 fused tracks, not_fused_reason=clock_local on both units, hub log clock_rebooted=2.](/images/bma/p09-fleet-snapshot-light.svg){: .only-light}
 ![Fleet feed at 2026-11-20 03:20:47 UTC: 2 rays, 2 per-array bearing tracks, 0 fused tracks, not_fused_reason=clock_local on both units, hub log clock_rebooted=2.](/images/bma/p09-fleet-snapshot-dark.svg){: .only-dark}
-
-The hub has a restart guard. If a unit's sample index, after a restart, lands more than 60 seconds off the shared timeline, the guard marks the unit clock-local and refuses to fuse it. Both units show `clock_local`, and the hub's log counts two clock reboots. That guard is my first suspect.
 
 The dashboard
 ======
@@ -58,7 +56,7 @@ To see all this I wrote a Python web service that tails the analysis logs and th
 ![Live view: 60-second waterfall, spectrum with peak hold, per-beam level rose and beam list, and latest detections.](/images/bma/p09-live-light.png){: .only-light}
 ![Live view: 60-second waterfall, spectrum with peak hold, per-beam level rose and beam list, and latest detections.](/images/bma/p09-live-dark.png){: .only-dark}
 
-The live view shows the last 60 seconds as a waterfall, with one small waterfall per beam underneath. The 100% on the top detection is not a confidence. That score is routinely saturated on screen, I have not traced why, and it is only good for ranking detections.
+The live view shows the last 60 seconds as a waterfall, with one small waterfall per beam underneath. BirdNET scores are uncalibrated ranking scores.
 
 <video class="bma-av" controls muted loop playsinline preload="none" poster="/images/bma/p09-waterfall-poster.png">
   <source src="/files/bma/p09-waterfall.webm" type="video/webm">
@@ -70,9 +68,9 @@ Here are fifteen seconds of that waterfall for array 1, the mean of its eight Da
 ![Detections list: 24-hour histogram by class, filter chips, and rows of BirdNET detections with beam and score.](/images/bma/p09-det-light.png){: .only-light}
 ![Detections list: 24-hour histogram by class, filter chips, and rows of BirdNET detections with beam and score.](/images/bma/p09-det-dark.png){: .only-dark}
 
-The detections list was mostly a Red-bellied Woodpecker that morning. The scores are BirdNET's own and are uncalibrated.
+The detections list was mostly a Red-bellied Woodpecker that morning.
 
-Positions come only from the hub. The dashboard used to read `/api/v2/targets`, but nothing produces that any more, so the targets panel reads the fleet feed. It shows loading, unavailable, live, stale and "live, no tracks" as five distinct states, because "nothing is tracked" and "I have lost the feed" should never look the same. The spectrum goes stale after 3 seconds and the fleet feed after 5.
+Positions come only from the hub. The targets panel reads the fleet feed and shows loading, unavailable, live, stale and "live, no tracks" as five distinct states, because "nothing is tracked" and "I have lost the feed" should never look the same. The spectrum goes stale after 3 seconds and the fleet feed after 5.
 
 ![Targets panel: two arrays, no fused tracks; bma1 not fused because the hub clock is local, bma2 listening with nothing heard.](/images/bma/p09-targets-light.png){: .only-light}
 ![Targets panel: two arrays, no fused tracks; bma1 not fused because the hub clock is local, bma2 listening with nothing heard.](/images/bma/p09-targets-dark.png){: .only-dark}
