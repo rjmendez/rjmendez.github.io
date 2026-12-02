@@ -63,12 +63,12 @@ The live view shows the last 60 seconds as a waterfall, with one small waterfall
   <source src="/files/bma/p09-waterfall.mp4" type="video/mp4">
 </video>
 
-Here are fifteen seconds of that waterfall for array 1, the mean of its eight Dante channels, on the evening of November 20. The dots near 4 kHz and the vertical streaks below 8 kHz are birds. The band near 16 kHz is there all the time.
+Here are fifteen seconds of that waterfall for array 1, the mean of its eight Dante channels, on the evening of November 20. Dots appear near 4 kHz and vertical streaks below 8 kHz. The band near 16 kHz is there all the time.
 
 ![Detections list: 24-hour histogram by class, filter chips, and rows of BirdNET detections with beam and score.](/images/bma/p09-det-light.png){: .only-light}
 ![Detections list: 24-hour histogram by class, filter chips, and rows of BirdNET detections with beam and score.](/images/bma/p09-det-dark.png){: .only-dark}
 
-The detections list was mostly a Red-bellied Woodpecker that morning.
+BirdNET labelled most detections that morning Red-bellied Woodpecker.
 
 Positions come only from the hub. The targets panel reads the fleet feed and shows loading, unavailable, live, stale and "live, no tracks" as five distinct states, because "nothing is tracked" and "I have lost the feed" should never look the same. The spectrum goes stale after 3 seconds and the fleet feed after 5.
 
@@ -103,9 +103,9 @@ These are detection clips the hub saved from array 1, one Dante channel each, th
     <source src="/files/bma/p09-clip-carolina-wren.opus" type="audio/ogg; codecs=opus">
     <source src="/files/bma/p09-clip-carolina-wren.mp3" type="audio/mpeg">
   </audio>
-  <img class="only-light" src="/images/bma/p09-clip-carolina-wren-spec-light.png" alt="Spectrogram of the Carolina Wren clip: three repeated phrases between 2 and 5 kHz.">
-  <img class="only-dark" src="/images/bma/p09-clip-carolina-wren-spec-dark.png" alt="Spectrogram of the Carolina Wren clip: three repeated phrases between 2 and 5 kHz.">
-  <figcaption>Carolina Wren, November 20, 14:25 UTC, channel 7. Three phrases of the song between 2 and 5 kHz.</figcaption>
+  <img class="only-light" src="/images/bma/p09-clip-carolina-wren-spec-light.png" alt="Spectrogram of the clip BirdNET labelled Carolina Wren: three repeated phrases between 2 and 5 kHz.">
+  <img class="only-dark" src="/images/bma/p09-clip-carolina-wren-spec-dark.png" alt="Spectrogram of the clip BirdNET labelled Carolina Wren: three repeated phrases between 2 and 5 kHz.">
+  <figcaption>BirdNET label: Carolina Wren, November 20, 14:25 UTC, channel 7. Three phrases between 2 and 5 kHz.</figcaption>
 </figure>
 
 <figure class="bma-av">
@@ -113,9 +113,9 @@ These are detection clips the hub saved from array 1, one Dante channel each, th
     <source src="/files/bma/p09-clip-hairy-woodpecker.opus" type="audio/ogg; codecs=opus">
     <source src="/files/bma/p09-clip-hairy-woodpecker.mp3" type="audio/mpeg">
   </audio>
-  <img class="only-light" src="/images/bma/p09-clip-hairy-woodpecker-spec-light.png" alt="Spectrogram of the Hairy Woodpecker clip: short broadband calls near 5-6 kHz.">
-  <img class="only-dark" src="/images/bma/p09-clip-hairy-woodpecker-spec-dark.png" alt="Spectrogram of the Hairy Woodpecker clip: short broadband calls near 5-6 kHz.">
-  <figcaption>Hairy Woodpecker, November 20, 15:53 UTC, channel 6. Sharp single calls near 5 to 6 kHz. This one was quiet, so the noise floor is loud.</figcaption>
+  <img class="only-light" src="/images/bma/p09-clip-hairy-woodpecker-spec-light.png" alt="Spectrogram of the clip BirdNET labelled Hairy Woodpecker: short broadband calls near 5-6 kHz.">
+  <img class="only-dark" src="/images/bma/p09-clip-hairy-woodpecker-spec-dark.png" alt="Spectrogram of the clip BirdNET labelled Hairy Woodpecker: short broadband calls near 5-6 kHz.">
+  <figcaption>BirdNET label: Hairy Woodpecker, November 20, 15:53 UTC, channel 6. Sharp single calls near 5 to 6 kHz. This one was quiet, so the noise floor is loud.</figcaption>
 </figure>
 
 <figure class="bma-av">
@@ -125,13 +125,13 @@ These are detection clips the hub saved from array 1, one Dante channel each, th
   </audio>
   <img class="only-light" src="/images/bma/p09-clip-white-throated-sparrow-spec-light.png" alt="Spectrogram of the clip BirdNET labelled White-throated Sparrow: short sharp calls, no whistled song.">
   <img class="only-dark" src="/images/bma/p09-clip-white-throated-sparrow-spec-dark.png" alt="Spectrogram of the clip BirdNET labelled White-throated Sparrow: short sharp calls, no whistled song.">
-  <figcaption>BirdNET called this a White-throated Sparrow at 0.99, November 19, 22:00 UTC, channel 7. The spectrogram shows sharp single calls like the woodpecker's above and none of the sparrow's whistles, so I don't believe the label. Uncalibrated scores do this.</figcaption>
+  <figcaption>BirdNET called this a White-throated Sparrow at 0.99, November 19, 22:00 UTC, channel 7. The spectrogram shows sharp single calls like the clip above and none of the sparrow's whistles, so I don't believe the label. Uncalibrated scores do this.</figcaption>
 </figure>
 
 Reviewing a detection
 ======
 
-A score is only a guess, so the dashboard has a review view for going through detections one at a time. This is a 15-second screen recording of one: a Northern Flicker that BirdNET scored 0.82, uncalibrated, on beam 8 on November 21.
+A score is only a guess, so the dashboard has a review view for going through detections one at a time. This is a 15-second screen recording of one: a detection BirdNET labelled Northern Flicker and scored 0.82, uncalibrated, on beam 8 on November 21.
 
 <video class="bma-av" controls muted loop playsinline preload="none" poster="/images/bma/p09-review-poster.png">
   <source src="/files/bma/p09-review.webm" type="video/webm">
