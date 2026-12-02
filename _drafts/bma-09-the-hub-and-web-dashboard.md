@@ -3,7 +3,7 @@ layout: single
 title: "BMA360, Part 9: From Dante Packets to the Web Dashboard"
 header:
   og_image: bma/og/bma360-part-9.png
-excerpt: "Two tiles feed a Windows hub over the stock Dante output. Packet decoding, gap handling, classification, bearings, the dashboard, and a decoder test you can run without the hardware."
+excerpt: "From stock Dante packets to a web dashboard, then a fixed beam delivered to the analyzer through the custom path. Packet decoding, gap handling, model labels, and a decoder test without hardware."
 tags:
   - Hardware
   - Audio
@@ -12,7 +12,7 @@ tags:
 
 On November 19 both tiles were sending eight channels at 3,000 packets per second with no gaps. Early on November 20 a snapshot of the hub's fleet feed showed **two arrays, two bearing rays, and zero fused tracks**. This part is about how the audio gets from the tiles to that feed, and what the dashboard makes of it.
 
-Everything here runs on the Brooklyn-3 cards' stock Dante output. It does not use the wire from Part 8.
+The November pipeline and dashboard captures below use the Brooklyn-3 cards' stock Dante output, not the wire from Part 8. A later section follows a fixed-beam delivery check through the custom path.
 
 The pipeline
 ======
@@ -170,6 +170,15 @@ Clip audio is an option, and even with it on a speech guard has to clear each cl
 | a human-voice verdict, entered through the API or command line | deletes the clip immediately |
 
 The verdict stays in every case, so a label can outlive the audio it describes. And I listen to every clip myself before it goes into a post like this one.
+
+A fixed beam reaches the analyzer
+======
+
+The custom path from Part 8 also reached the hub's analysis input. In a 30-second service check on December 2, from 20:33:32 to 20:34:02 UTC, the hub received **1,460,714 additional frames from board B**, with no increase in its lost-frame or gap counters during that interval. The sender boot ID stayed the same.
+
+At both ends of the check, the hub reported beam 1 as `live`, with 121 microphones and a fixed direction of azimuth 0 degrees, elevation 30 degrees. Its track ID was null: this was a held beam, not a beam following a detected source. The hub forwarded the samples to the spectrum service and analyzer; the analyzer completed ten more BirdNET windows, six Perch windows and six sound-tagging windows.
+
+That check established fixed-beam delivery and analyzer execution, not acoustic or species accuracy. The classifier records carry `model_opinion` and identify beam slot 1. They do not establish a tracked source or a historical direction for each classification window.
 
 A decoder test you can run without a tile
 ======
