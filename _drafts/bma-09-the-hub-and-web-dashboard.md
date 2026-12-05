@@ -3,7 +3,7 @@ layout: single
 title: "BMA360, Part 9: From Dante Packets to the Web Dashboard"
 header:
   og_image: bma/og/bma360-part-9.png
-excerpt: "From stock Dante packets to a web dashboard, then a fixed beam delivered to the analyzer through the custom path. Packet decoding, gap handling, model labels, and a decoder test without hardware."
+excerpt: "From stock Dante packets to a web dashboard, then a fixed beam delivered to the analyzer through the custom path. Packet decoding, gap handling, model opinions, and steering labels that survive the publisher."
 tags:
   - Hardware
   - Audio
@@ -179,6 +179,17 @@ The custom path from Part 8 also reached the hub's analysis input. In a 30-secon
 At both ends of the check, the hub reported beam 1 as `live`, with 121 microphones and a fixed direction of azimuth 0 degrees, elevation 30 degrees. Its track ID was null: this was a held beam, not a beam following a detected source. The hub forwarded the samples to the spectrum service and analyzer; the analyzer completed ten more BirdNET windows, six Perch windows and six sound-tagging windows.
 
 That check established fixed-beam delivery and analyzer execution, not acoustic or species accuracy. The classifier records carry `model_opinion` and identify beam slot 1. They do not establish a tracked source or a historical direction for each classification window.
+
+Keeping the steering label with the status
+======
+
+The two-stage steering reply from Part 8 creates another bookkeeping problem. After an `ack`, the sender can mark a beam's steering label `provisional`; successful verification makes it `confirmed`. A later degraded result needs a correction tied to the same boot and steering sequence, rather than silently leaving the earlier label in place.
+
+These are steering labels, not classifier confidence. `confirmed` describes the control exchange; BirdNET's species label remains a model opinion.
+
+I carried `steer_seq`, `label_state` and the correction records through the publisher. Corrections are sent when they change even if the audio-status rows have not changed. Clearing the correction list is also an update, and reconnecting republishes the current state instead of relying on what the previous connection sent.
+
+The host tests exercise those cases with generated records, including expiry, clearing and reconnect without fresh audio. On December 4 I installed the publisher update, checked its deployed file hashes and observed a two-minute log window after the restart. That receipt had an empty beam list and zero forwarded samples: it documents the publisher installation, separately from December 2's measured fixed-beam delivery.
 
 A decoder test you can run without a tile
 ======

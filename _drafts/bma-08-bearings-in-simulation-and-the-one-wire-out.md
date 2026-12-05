@@ -3,7 +3,7 @@ layout: single
 title: "BMA360, Part 8: Bearings in Simulation, and the One Wire Out"
 header:
   og_image: bma/og/bma360-part-8.png
-excerpt: "A bearing estimator on generated signals, synthetic egress on a card, and a one-wire Cyclone-to-Zynq link tested in simulation and on hardware."
+excerpt: "A bearing estimator on generated signals, a one-wire Cyclone-to-Zynq link, and a real steering request with separate DSP acknowledgement and verification."
 tags:
   - Hardware
   - FPGA
@@ -12,7 +12,7 @@ tags:
   - BMA360
 ---
 
-By this point the hub was already getting live audio from both tiles over Dante, which is the subject of Part 9. This part covers a bearing estimator and a one-wire path from the Cyclone to the Zynq card without Dante.
+By this point the hub was already getting live audio from both tiles over Dante, which is the subject of Part 9. This part covers a bearing estimator, a one-wire path from the Cyclone to the Zynq card without Dante, and the control path that asks the DSPs to change direction.
 
 ![The main board's SMSC LAN9500A Ethernet PHY beside the Power-over-Ethernet input section](/images/BMA360_LAN9500_ethernet.jpg)
 
@@ -67,6 +67,17 @@ The simulated transmitter output matches the reference model's checked-in vector
 On hardware, the Zynq receiver writes records into a DDR ring. One board B run captured 8,509,310 records with no gaps, duplicates or CRC violations. In a separate board B run, a program on the card sent ring records as UDP to a host, which captured 4,416,265 records with no packet sequence or frame-counter gaps. These exploratory captures exercised the link and host transport; the records contain eight lanes and travel without Dante.
 
 In an exploratory replay of a capture through the hub's estimator, 91.7% of windows failed the coherence gate and 5.6% produced a bearing. The replay measured the estimator's response to that capture, not a direction measurement.
+
+Steering gets a two-stage answer
+======
+
+The data wire gets samples out. Steering needs a control path in the other direction: a `BMST` request to the main board's receiver, followed by `BMSA` replies naming the same beam, direction and request sequence.
+
+The receiver stages a new delay row in an unused bank on each DSP and checks it before committing. The seven DSPs are updated in turn. That makes "the commands were acknowledged" and "the result passed verification" two separate events, so the receiver sends two replies: `ack`, then `verified` or `degraded`.
+
+On December 3 I sent one test request to board C for beam slot 0, direction cell 72: azimuth 0 degrees, elevation 30 degrees. The request left at 22:53:45.989 UTC. An `ack` arrived **940.128 ms** later, followed by `verified` at **1,664.575 ms**. Both replies matched the request and reported status 0 with mask `0x7f`, all seven DSPs.
+
+Those are measured control-response times, not audio latency. The track field in that request was a test identifier, not a detected sound source. The transaction established that this receiver could complete the two-stage DSP control exchange; the fixed-beam delivery check in Part 9 measures a different part of the path.
 
 GNU Radio
 ======
