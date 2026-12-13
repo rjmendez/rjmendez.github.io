@@ -34,9 +34,11 @@ A bridge per tile repacks the channels I select into 256-sample blocks, about 5.
 
 A supervisor runs one bridge per tile and restarts any that die. It reports packet arrival, nonzero audio and level as three separate things, because a stream can arrive perfectly and still be silent. On November 19 it reported zero packet loss.
 
-On the WSL side the audio splits. A mono branch feeds BirdNET, and an analysis branch does levels, spectra and multichannel classification, gating on activity and logging each detection along with where it came from.
+On the WSL side the audio splits three ways:
 
-Direction is a third branch. With direction estimation on and a mic map configured, each tile's worker sends angle estimates to the fleet hub, and the hub decides whether reports from different tiles fuse into a position.
+- **Mono.** One channel feeds BirdNET.
+- **Analysis.** Levels, spectra and multichannel classification, gating on activity and logging each detection along with where it came from.
+- **Direction.** With direction estimation on and a mic map configured, each tile's worker sends angle estimates to the fleet hub, and the hub decides whether reports from different tiles fuse into a position.
 
 ![Estimator windows of 4,800 samples every 2,400: the two windows covering a missing sample are masked, and a sample-index jump starts a new epoch.](/images/bma/p09-doa-windows-light.svg){: .only-light}
 ![Estimator windows of 4,800 samples every 2,400: the two windows covering a missing sample are masked, and a sample-index jump starts a new epoch.](/images/bma/p09-doa-windows-dark.svg){: .only-dark}
@@ -51,7 +53,7 @@ In the snapshot, both units were `clock_local` and zero tracks fused:
 The dashboard
 ======
 
-To see all this I wrote a Python web service that tails the analysis logs and the fleet feed, copes with log rotation, and keeps hourly summaries so a restart does not blank the charts. These screenshots are from the live hub on 2026-11-20, with MAC addresses masked.
+To see all this I wrote a Python web service that tails the analysis logs and the fleet feed, copes with log rotation, and keeps hourly summaries so a restart doesn't blank the charts. These screenshots are from the live hub on 2026-11-20, with MAC addresses masked.
 
 ![Live view: 60-second waterfall, spectrum with peak hold, per-beam level rose and beam list, and latest detections.](/images/bma/p09-live-light.png){: .only-light}
 ![Live view: 60-second waterfall, spectrum with peak hold, per-beam level rose and beam list, and latest detections.](/images/bma/p09-live-dark.png){: .only-dark}
@@ -83,12 +85,12 @@ The fleet panel draws the registered tile poses, bearing rays with their angular
 ![System view: 18 producers with status (stream ok, board unreachable, 2 stale sources) and a 24-hour loss chart.](/images/bma/p09-sys-light.png){: .only-light}
 ![System view: 18 producers with status (stream ok, board unreachable, 2 stale sources) and a 24-hour loss chart.](/images/bma/p09-sys-dark.png){: .only-dark}
 
-The system view lists every producer. Three of the eighteen needed attention, including a board that did not answer its poll, while both bridges kept forwarding 3,000 packets a second.
+The system view lists every producer. Three of the eighteen needed attention, including a board that didn't answer its poll, while both bridges kept forwarding 3,000 packets a second.
 
 Listening
 ======
 
-The dashboard can also play what the array hears. The listening engine takes a target, which is either one array's bearing or the fused target (auto-follow picks it from the hub's fused-target state). It steers a 20 ms delay-and-sum beam at it with fractional delays, then aligns the two arrays by cross-correlation. If they lock, it plays both arrays, and if not, one.
+The dashboard can also play what the array hears. The listening engine steers a beam at a target and plays one array or, when the two lock together, both:
 
 ![Listening flow: a target, either one array's bearing or the fused target (auto-follow picks it from the hub's fused-target state), goes into a 20 ms delay-and-sum beam with fractional delays, then arrays are aligned by cross-correlation. If they lock it plays both arrays; if not, one.](/images/bma/p09-listening-light.svg){: .only-light}
 ![Listening flow: a target, either one array's bearing or the fused target (auto-follow picks it from the hub's fused-target state), goes into a 20 ms delay-and-sum beam with fractional delays, then arrays are aligned by cross-correlation. If they lock it plays both arrays; if not, one.](/images/bma/p09-listening-dark.svg){: .only-dark}
@@ -96,7 +98,7 @@ The dashboard can also play what the array hears. The listening engine takes a t
 What it hears
 ======
 
-These are detection clips the hub saved from array 1, one Dante channel each, through the stock vendor path. Clip audio was on, and the speech guard (below) cleared every one. I high-passed them at 1 kHz and turned them up a lot, by 33 to 52 dB, so they are audible on a laptop. Nothing here is beamformed. The species names are BirdNET's labels, not mine.
+These are detection clips the hub saved from array 1, one Dante channel each, through the stock vendor path. Clip audio was on, and the speech guard (below) cleared every one. I high-passed them at 1 kHz and turned them up a lot, by 33 to 52 dB, so they're audible on a laptop. Nothing here is beamformed. The species names are BirdNET's labels, not mine.
 
 <figure class="bma-av">
   <audio controls preload="none">
@@ -150,11 +152,11 @@ Then I give a verdict:
 | artifact | |
 | human voice | API and command line only; the page has no button for it |
 
-Each verdict also records its basis: the field, the clip's spectrogram, or the metadata alone. The page does not let me name the right species.
+Each verdict also records its basis: the field, the clip's spectrogram, or the metadata alone. The page doesn't let me name the right species.
 
-I am collecting these verdicts because the scores cannot be calibrated until enough detections carry one. Until then the score on screen is what BirdNET said, and the label is its opinion.
+I'm collecting these verdicts because the scores can't be calibrated until enough detections carry one. Until then the score on screen is what BirdNET said, and the label is its opinion.
 
-What the hub keeps, and what it does not
+What the hub keeps, and what it doesn't
 ======
 
 This is the part of the design that decides what gets stored.
@@ -178,7 +180,7 @@ The custom path from Part 8 also reached the hub's analysis input. In a 30-secon
 
 At both ends of the check, the hub reported beam 1 as `live`, with 121 microphones and a fixed direction of azimuth 0 degrees, elevation 30 degrees. Its track ID was null: this was a held beam, not a beam following a detected source. The hub forwarded the samples to the spectrum service and analyzer; the analyzer completed ten more BirdNET windows, six Perch windows and six sound-tagging windows.
 
-That check established fixed-beam delivery and analyzer execution, not acoustic or species accuracy. The classifier records carry `model_opinion` and identify beam slot 1. They do not establish a tracked source or a historical direction for each classification window.
+That check established fixed-beam delivery and analyzer execution, not acoustic or species accuracy. The classifier records carry `model_opinion` and identify beam slot 1. They don't establish a tracked source or a historical direction for each classification window.
 
 Keeping the steering label with the status
 ======
@@ -187,7 +189,7 @@ The two-stage steering reply from Part 8 creates another bookkeeping problem. Af
 
 These are steering labels, not classifier confidence. `confirmed` describes the control exchange; BirdNET's species label remains a model opinion.
 
-I carried `steer_seq`, `label_state` and the correction records through the publisher. Corrections are sent when they change even if the audio-status rows have not changed. Clearing the correction list is also an update, and reconnecting republishes the current state instead of relying on what the previous connection sent.
+I carried `steer_seq`, `label_state` and the correction records through the publisher. Corrections are sent when they change even if the audio-status rows haven't changed. Clearing the correction list is also an update, and reconnecting republishes the current state instead of relying on what the previous connection sent.
 
 The host tests exercise those cases with generated records, including expiry, clearing and reconnect without fresh audio. On December 4 I installed the publisher update, checked its deployed file hashes and observed a two-minute log window after the restart. That receipt had an empty beam list and zero forwarded samples: it documents the publisher installation, separately from December 2's measured fixed-beam delivery.
 
@@ -218,3 +220,5 @@ sample_index = 123 * 48000 + 456
 assert sample_index == 5904456
 assert first_frame == [-8388608, -1, 0, 1, 8388607, 42, -42, 17]
 ```
+
+Part 10 is about FlyBrain, my project for learning small-model design from insect brains, and the compact sound features it computes for audio like this.
