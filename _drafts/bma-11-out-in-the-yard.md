@@ -61,3 +61,5 @@ The screenshot doesn't say why both tiles went quiet, or whether the track and t
 - **The track.** Without audio for six days, the track on the map is either old or not drawn from tile audio. The screenshot can't tell which.
 
 So far the yard has given me a layout and one clear failure. It hasn't given me a bearing from field audio yet.
+
+Part 12 checks whether the two arrays agree with each other about where sounds come from.
