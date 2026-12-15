@@ -3,7 +3,7 @@ layout: single
 title: "BMA360, Part 9: From Dante Packets to the Web Dashboard"
 header:
   og_image: bma/og/bma360-part-9.png
-excerpt: "From stock Dante packets to a web dashboard, then a fixed beam delivered to the analyzer through the custom path. Packet decoding, gap handling, model opinions, and steering labels that survive the publisher."
+excerpt: "From Dante packets to a web dashboard, then a fixed beam delivered to the analyzer through the custom path. Packet decoding, gap handling, model opinions, and steering labels that survive the publisher."
 tags:
   - Hardware
   - Audio
@@ -12,7 +12,7 @@ tags:
 
 On November 19 both tiles were sending eight channels at 3,000 packets per second with no gaps. Early on November 20 a snapshot of the hub's fleet feed showed **two arrays, two bearing rays, and zero fused tracks**. This part is about how the audio gets from the tiles to that feed, and what the dashboard makes of it.
 
-The November pipeline and dashboard captures below use the Brooklyn-3 cards' stock Dante output, not the wire from Part 8. A later section follows a fixed-beam delivery check through the custom path.
+The November pipeline and dashboard captures below use the Brooklyn-3 cards' Dante output, which most likely carried eight of the vendor's formed beams (Part 7), not the wire from Part 8. A later section follows a fixed-beam delivery check through the custom path.
 
 The pipeline
 ======
@@ -33,6 +33,8 @@ A bridge per tile repacks the channels I select into 256-sample blocks, about 5.
 ![Timeline: a full 256-sample block, then a 240-sample block flushed short at index 1240 when a 16-sample packet is lost, then the next block starting at 1256 with gap_before set.](/images/bma/p09-reblock-dark.svg){: .only-dark}
 
 A supervisor runs one bridge per tile and restarts any that die. It reports packet arrival, nonzero audio and level as three separate things, because a stream can arrive perfectly and still be silent. On November 19 it reported zero packet loss.
+
+That was the November setup. On December 4 I removed the Windows Dante bridges and the rest of the Dante tooling; the hub now takes the tiles' audio only over non-Dante paths, including the custom one from Part 8.
 
 On the WSL side the audio splits three ways:
 
@@ -98,7 +100,7 @@ The dashboard can also play what the array hears. The listening engine steers a 
 What it hears
 ======
 
-These are detection clips the hub saved from array 1, one Dante channel each, through the stock vendor path. Clip audio was on, and the speech guard (below) cleared every one. I high-passed them at 1 kHz and turned them up a lot, by 33 to 52 dB, so they're audible on a laptop. Nothing here is beamformed. The species names are BirdNET's labels, not mine.
+These are detection clips the hub saved from array 1, one Dante channel each, through the vendor's Dante path. Clip audio was on, and the speech guard (below) cleared every one. I high-passed them at 1 kHz and turned them up a lot, by 33 to 52 dB, so they're audible on a laptop. I didn't beamform them myself, but if the board ran the route from Part 7, each channel is one of the vendor's fixed beams, not a single microphone. The species names are BirdNET's labels, not mine.
 
 <figure class="bma-av">
   <audio controls preload="none">
@@ -167,9 +169,11 @@ Clip audio is an option, and even with it on a speech guard has to clear each cl
 |---|---|
 | default | keeps the spectrogram, the signature and the index record; no audio |
 | clip-audio on, guard finds speech or a human-voice label within the clip's span plus 5 s either side | drops the clip |
-| clip-audio on, verdict missing or late | drops the clip |
+| clip-audio on, recorded before it could be checked | holds it out of every listing, checks the whole recording afterwards, deletes it on speech and keeps it otherwise; unchecked audio is deleted 23 hours after capture |
 | clip-audio on, guard clears it | keeps it for 24 hours after capture, then deletes it |
-| a human-voice verdict, entered through the API or command line | deletes the clip immediately |
+| a human-voice verdict, entered through the API or command line | deletes the clip immediately, along with any unchecked recording that starts up to 60 s before it |
+
+The unchecked row is from December 1. Before that, a clip whose check hadn't come back in time was dropped; now the check runs afterwards and has until the audio would expire anyway. Nothing transcribes the audio at any point.
 
 The verdict stays in every case, so a label can outlive the audio it describes. And I listen to every clip myself before it goes into a post like this one.
 
@@ -192,6 +196,11 @@ These are steering labels, not classifier confidence. `confirmed` describes the 
 I carried `steer_seq`, `label_state` and the correction records through the publisher. Corrections are sent when they change even if the audio-status rows haven't changed. Clearing the correction list is also an update, and reconnecting republishes the current state instead of relying on what the previous connection sent.
 
 The host tests exercise those cases with generated records, including expiry, clearing and reconnect without fresh audio. On December 4 I installed the publisher update, checked its deployed file hashes and observed a two-minute log window after the restart. That receipt had an empty beam list and zero forwarded samples: it documents the publisher installation, separately from December 2's measured fixed-beam delivery.
+
+The labels changed twice more after that, both in the format and code with generated test records:
+
+- **December 5: audio is always live.** A beam now sends its real samples whatever its steering knows, and uncertainty goes into the metadata instead of silence. Two label states were added, `unconfirmed` for a commanded direction that hasn't been verified and `unknown_direction` for a beam with no direction, along with quality flags for moving, partial, stale, a bad steering feed and a steering error.
+- **December 8: best available, not all seven.** A beam is `confirmed` once at least one of the seven DSPs reports the steer applied, a threshold I can raise, where before it took all seven. Lanes whose DSP didn't apply it carry the partial flag.
 
 A decoder test you can run without a tile
 ======

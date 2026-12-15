@@ -46,20 +46,28 @@ The hub's dashboard has a map now. It places the arrays on aerial imagery, with 
 
 I'm not showing the screenshot itself, because its aerial imagery shows where the tiles are.
 
-Six days of silence
+Six days of silence, or not
 ======
 
 Across the top of that screenshot is a banner:
 
 > No audio from bma1 for 6 d 0 h · No audio from bma2 for 6 d 0 h
 
-At that moment the hub had received no audio from either tile for six days, while the map still drew a track and its evidence near bma1. The banner is the dashboard doing what Part 9 asked of it: "nothing is tracked" and "I have lost the feed" should never look the same.
+Read at face value, the hub had received no audio from either tile for six days, while the map still drew a track and its evidence near bma1. When I first wrote this up I took both banners reading the same 6 d 0 h as a sign of something the tiles share, like the power or the network.
 
-The screenshot doesn't say why both tiles went quiet, or whether the track and the evidence come from before the audio stopped:
+The banner was watching the wrong feed. It counted only the cards' raw microphone stream, and by early December the cards no longer sent raw microphones: their audio was coming in as beams instead. On December 13 the same banner said "No audio from bma1 for 1 h 48 min" while beam audio from both arrays was fresh. I changed it that day, so it now says a unit is silent only when none of its audio feeds has delivered for 45 seconds.
 
-- **Both at once.** Both banners read the same 6 d 0 h. That points to something the tiles share, such as the power or the network, more than to either tile alone. It's a guess until there's a log.
-- **The track.** Without audio for six days, the track on the map is either old or not drawn from tile audio. The screenshot can't tell which.
+I don't know the date of the screenshot, so tying its 6 d 0 h to the raw feed is inference. It does fit the rest of the picture: a track with fresh evidence near bma1 needs audio from somewhere, and the beams were the somewhere.
 
-So far the yard has given me a layout and one clear failure. It hasn't given me a bearing from field audio yet.
+The outage that did happen
+======
+
+There was a real outage, just not the one in the banner:
+
+- **December 4.** The hub was last reachable around 17:16 UTC. From another machine on the same network, neither the hub nor either array's boards answered. That doesn't prove the power was off, and my notes don't record a cause.
+- **Getting it back.** The hub isn't on a plug I can switch remotely, so recovery meant going out to the kit by hand. Everything was back by December 7, when the Part 12 test started polling the hub.
+- **December 13.** After a later power-up, both arrays brought themselves back with no hand step: card B was fully up 421 seconds after power, and card C after 344 seconds.
+
+So far the yard has given me a layout, one real outage and one misleading banner. It hasn't given me a bearing from field audio yet.
 
 Part 12 checks whether the two arrays agree with each other about where sounds come from.

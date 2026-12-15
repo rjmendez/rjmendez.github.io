@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="13" fill="#f2f2f2">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9c9c9"/></marker></defs>
+<text x="20" y="26" font-weight="600" font-size="14">24 simulated sources round the two arrays: which ones the tracker places within 3 m</text>
+<text x="250" y="62" text-anchor="middle" font-weight="600" font-size="13" fill="#7cb6ff">Folded to the front (the default)</text>
+<circle cx="250" cy="228" r="42.0" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+<circle cx="250" cy="228" r="72.0" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+<circle cx="250" cy="228" r="120.0" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+<text x="250.0" y="84.0" text-anchor="middle" font-size="11" fill="#c9c9c9">N</text>
+<text x="398.0" y="232.0" text-anchor="middle" font-size="11" fill="#c9c9c9">E</text>
+<text x="250.0" y="380.0" text-anchor="middle" font-size="11" fill="#c9c9c9">S</text>
+<text x="102.0" y="232.0" text-anchor="middle" font-size="11" fill="#c9c9c9">W</text>
+<line x1="250" y1="228" x2="268.4" y2="246.4" stroke="#c9c9c9" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="245" y="223" width="10" height="10" fill="#f2f2f2"/>
+<circle cx="250.0" cy="186.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="250.0" cy="156.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="250.0" cy="108.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="279.7" cy="198.3" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="300.9" cy="177.1" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="334.9" cy="143.1" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="292.0" cy="228.0" r="6" fill="#7cb6ff"/>
+<circle cx="322.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="370.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="279.7" cy="257.7" r="6" fill="#7cb6ff"/>
+<circle cx="300.9" cy="278.9" r="6" fill="#7cb6ff"/>
+<circle cx="334.9" cy="312.9" r="6" fill="#7cb6ff"/>
+<circle cx="250.0" cy="270.0" r="6" fill="#7cb6ff"/>
+<circle cx="250.0" cy="300.0" r="6" fill="#7cb6ff"/>
+<circle cx="250.0" cy="348.0" r="6" fill="#7cb6ff"/>
+<circle cx="220.3" cy="257.7" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="199.1" cy="278.9" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="165.1" cy="312.9" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="208.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="178.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="130.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="220.3" cy="198.3" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="199.1" cy="177.1" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="165.1" cy="143.1" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<text x="250" y="402.0" text-anchor="middle" font-size="12.5">7 of 24 placed</text>
+<text x="710" y="62" text-anchor="middle" font-weight="600" font-size="13" fill="#86d98f">Both sides kept, mirror prior 0.6</text>
+<circle cx="710" cy="228" r="42.0" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+<circle cx="710" cy="228" r="72.0" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+<circle cx="710" cy="228" r="120.0" fill="none" stroke="#5c5c5c" stroke-width="1"/>
+<text x="710.0" y="84.0" text-anchor="middle" font-size="11" fill="#c9c9c9">N</text>
+<text x="858.0" y="232.0" text-anchor="middle" font-size="11" fill="#c9c9c9">E</text>
+<text x="710.0" y="380.0" text-anchor="middle" font-size="11" fill="#c9c9c9">S</text>
+<text x="562.0" y="232.0" text-anchor="middle" font-size="11" fill="#c9c9c9">W</text>
+<line x1="710" y1="228" x2="728.4" y2="246.4" stroke="#c9c9c9" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="705" y="223" width="10" height="10" fill="#f2f2f2"/>
+<circle cx="710.0" cy="186.0" r="6" fill="#86d98f"/>
+<circle cx="710.0" cy="156.0" r="6" fill="#86d98f"/>
+<circle cx="710.0" cy="108.0" r="6" fill="#86d98f"/>
+<circle cx="739.7" cy="198.3" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="760.9" cy="177.1" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="794.9" cy="143.1" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="752.0" cy="228.0" r="6" fill="#86d98f"/>
+<circle cx="782.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="830.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="739.7" cy="257.7" r="6" fill="#86d98f"/>
+<circle cx="760.9" cy="278.9" r="6" fill="#86d98f"/>
+<circle cx="794.9" cy="312.9" r="6" fill="#86d98f"/>
+<circle cx="710.0" cy="270.0" r="6" fill="#86d98f"/>
+<circle cx="710.0" cy="300.0" r="6" fill="#86d98f"/>
+<circle cx="710.0" cy="348.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="680.3" cy="257.7" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="659.1" cy="278.9" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="625.1" cy="312.9" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="668.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="638.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="590.0" cy="228.0" r="5.5" fill="none" stroke="#c9c9c9" stroke-width="1.4"/>
+<circle cx="680.3" cy="198.3" r="6" fill="#86d98f"/>
+<circle cx="659.1" cy="177.1" r="6" fill="#86d98f"/>
+<circle cx="625.1" cy="143.1" r="6" fill="#86d98f"/>
+<text x="710" y="402.0" text-anchor="middle" font-size="12.5">12 of 24 placed</text>
+<text x="20" y="432.0" font-size="12">Rings at 7, 12 and 20 m from the arrays. Filled: placed within 3 m by both arrays. The arrow is the way the faces point.</text>
+<text x="20" y="450.0" font-size="12">Keeping both sides finds the sources behind the boards, but loses the one 20 m out in front at 180 degrees.</text>
+</svg>

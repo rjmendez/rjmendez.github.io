@@ -118,8 +118,8 @@ def bearings(p):
                  f'fill="{p["muted"]}">{lab} {deg}</text>')
     s.append(f'<text x="20" y="{ya + 30}" font-size="12">Each array only reports directions in front of its '
              f'own face, so each fills about half the compass.</text>')
-    s.append(f'<text x="20" y="{ya + 48}" font-size="12">The two halves overlap only to the south-west, so the '
-             f'difference between their bearings sits near 90 degrees whatever the sound does.</text>')
+    s.append(f'<text x="20" y="{ya + 48}" font-size="12">In the recorded poses the two halves overlap only to the '
+             f'south-west, so their bearings differ by about 90 degrees whatever the sound does.</text>')
     return "\n".join(s)
 
 

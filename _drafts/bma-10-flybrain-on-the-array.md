@@ -87,3 +87,14 @@ A newer FlyBrain core on a VU47P ran 722 inferences per second; training on it w
 The host evaluation compared three classes on synthetic audio: noise, bird-like tones and chirps, and drone-like harmonics. At every tested SNR, the mushroom-body head scored below a linear readout on the same 64-bit features. A 5-nearest-neighbor classifier using only the band ratio and crossing count scored highest.
 
 These results describe host experiments, RTL simulation, and measurements from the iCE40 HX1K and VU47P prototypes.
+
+## What runs on card B now
+
+Everything above happened on a host or on separate FPGA boards. On December 8 I took a read-only look at what was actually running on the two arrays' cards, between 01:26 and 01:33 UTC:
+
+- **The chain on card B.** The Zynq on card B (bma1) was running my egress daemon with the tracker, the direction map, steering and beam audio, and sending all of it to the hub. Card C was stalled at that moment, after one of its DSPs failed five steers in a row.
+- **One ant on the wire.** The only FlyBrain piece the hub received from card B was "ant 0", a map-activity score for each direction-map track, computed on the Zynq. Its baseline was ready, but it has never been trained.
+- **The other ants don't fit yet.** I timed the three feature front ends on card B's Zynq, one ARM core at 295 MHz: activity took 65 ms of CPU per second of audio per beam, bird 243 ms and mechanical 118 ms. Beside the rest of the chain, only activity fits live.
+- **No brain on the array yet.** A Cyclone design with a slot for the classifier fits the FPGA, using 11,894 of 113,560 logic blocks, but it has never been loaded on hardware. The mushroom-body core from this part runs on the iCE40 prototype and isn't in any BMA image. The decoder that would carry Cyclone results to the Zynq is built and passes simulation, and isn't loaded either.
+
+So on the array, as of December 8, FlyBrain is one untrained activity score. The rest is still the host and prototype work this part describes.
