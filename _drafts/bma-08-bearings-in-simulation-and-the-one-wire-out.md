@@ -3,7 +3,7 @@ layout: single
 title: "BMA360, Part 8: Bearings in Simulation, and the One Wire Out"
 header:
   og_image: bma/og/bma360-part-8.png
-excerpt: "A DOA estimator running on generated signals, an egress daemon, and a one-wire link from the Cyclone to the Zynq that passes RTL simulation."
+excerpt: "A bearing estimator on generated signals, a one-wire Cyclone-to-Zynq link, and a real steering request with separate DSP acknowledgement and verification."
 tags:
   - Hardware
   - FPGA
@@ -12,7 +12,7 @@ tags:
   - BMA360
 ---
 
-By this point the hub was already getting live audio from both tiles over Dante, which is the subject of Part 9. What I wanted next was two things that the stock path could not give me: a bearing for each sound, and a way to pull audio off the Cyclone without going through the vendor's card at all.
+By this point the hub was already getting live audio from both tiles over Dante, which is the subject of Part 9. This part covers a bearing estimator, a one-wire path from the Cyclone to the Zynq card without Dante, and the control path that asks the DSPs to change direction.
 
 ![The main board's SMSC LAN9500A Ethernet PHY beside the Power-over-Ethernet input section](/images/BMA360_LAN9500_ethernet.jpg)
 
@@ -30,7 +30,7 @@ generated signal --> DOA estimator --> hub display --> bearings on a map
 
 Everything in that picture is simulated. The bearings cross where the generated source sits, and successive fixes form a track, which shows the geometry and the bookkeeping work. It says nothing about real sound.
 
-The first real test was modest. I pointed a host-side "virtual edge" at the live raw-mic streams and let it run with nothing in the room to track. It found tracks anyway, at noise level, with a median length of about two seconds, which is what an estimator does when you give it nothing to find. The next run needs a speaker at a measured position.
+I also pointed a host-side "virtual edge" at the live vendor-path streams. In that exploratory run, it produced noise-level tracks with a median length of about two seconds, rather than a validated bearing.
 
 An egress daemon of my own
 ======
@@ -40,18 +40,10 @@ On the stock image the Zynq's PL packetizes the audio somewhere the processor ca
 ```
 bma_egressd sources:
   synthetic   -> framing/transport tests
-  zynq-pl     -> PL ring reader; the ring now fills from the Cyclone link (below)
-  omap-emif   -> not written
+  zynq-pl     -> PL ring reader for the Cyclone link (below)
 ```
 
-The synthetic source is the one that has run on a card. I started `bma_egressd` from RAM on board A's card, under the vendor kernel, and had it broadcast eight synthetic streams to a receiver on my PC. The receiver saw the array announce itself with eight streams and logged 0.00% loss. That was a single run and I have not repeated it, so it proves the framing and the transport work on real hardware and nothing about microphone audio. The daemon also has an adaptive mode, up to 64 output streams with a default of 32, that re-steers beams toward a tracker's targets between reads. It is in the source on master, and it has never run on a board with microphone audio.
-
-The same bench session told me something about the card's CPU. With the vendor stack up, the processor was saturated: `ipcore_manager` took most of it, the vendor control link kept logging lost syncs on a stream of `0x00` bytes, and the daemon skipped frames to stay on time. With `ipcore_manager` paused the CPU had headroom and the eight streams ran without skipping. I found no saved log of that session, so I am leaving out the exact counts and treating it as a lead to re-measure, not a number.
-
-![Approximate card CPU busy and frames skipped, with ipcore_manager running and paused; one unreproduced bench run.](/images/bma/p08-egress-cpu-light.svg){: .only-light}
-![Approximate card CPU busy and frames skipped, with ipcore_manager running and paused; one unreproduced bench run.](/images/bma/p08-egress-cpu-dark.svg){: .only-dark}
-
-On the host side I already had a real-audio checker and a listen mode, both tuned on vendor-path microphone audio. Whatever the custom source produces gets judged by the same tools.
+I started the synthetic source of `bma_egressd` from RAM on board A's card, under the vendor kernel, broadcasting eight synthetic streams to a receiver on my PC. The receiver saw the array announce itself with eight streams and logged 0.00% loss in that run. This exercised framing and transport on hardware with generated data.
 
 The one wire out
 ======
@@ -70,43 +62,30 @@ I ran the transmitter RTL in Icarus, feeding it a `ramp8` fixture of eight words
 ![Simulated R9 waveform: 40 disabled cells, then the 17-cell lead-in, preamble, header 0x18 and the eight words; the zoom shows the header bits 00011000 and the first word 0x000001 as Manchester cells](/images/bma/p08-link1w-wave-light.svg){: .only-light}
 ![Simulated R9 waveform: 40 disabled cells, then the 17-cell lead-in, preamble, header 0x18 and the eight words; the zoom shows the header bits 00011000 and the first word 0x000001 as Manchester cells](/images/bma/p08-link1w-wave-dark.svg){: .only-dark}
 
-All 483 cells matched the reference model's checked-in vector. The Zynq receiver and image top passed RTL and open-flow checks, and the Cyclone transmitter and the SHARC return block passed their Icarus simulations on synthetic fixtures.
+The simulated transmitter output matches the reference model's checked-in vector. The Zynq receiver and image top pass RTL and open-flow checks. The Cyclone transmitter and the SHARC return block pass their Icarus simulations on synthetic fixtures.
 
-Then I put it on boards, and it worked. The Zynq receiver writes records into a DDR ring, a small program on the card sends the ring out as UDP, and a host bridge feeds it into the hub's eight-slot path, where the dashboard draws a waveform from it:
+On hardware, the Zynq receiver writes records into a DDR ring. One board B run captured 8,509,310 records with no gaps, duplicates or CRC violations. In a separate board B run, a program on the card sent ring records as UDP to a host, which captured 4,416,265 records with no packet sequence or frame-counter gaps. These exploratory captures exercised the link and host transport; the records contain eight lanes and travel without Dante.
 
-| Run | Records | Result |
-|---|---|---|
-| Board B, receiver into the DDR ring | 8,509,310 | no gaps, no duplicates, no CRC violations |
-| Board B, ring sent out as UDP | 4.4 million | no sequence gaps |
-| Board C, running my own Cyclone image | — | its ring runs too |
+In an exploratory replay of a capture through the hub's estimator, 91.7% of windows failed the coherence gate and 5.6% produced a bearing. The replay measured the estimator's response to that capture, not a direction measurement.
 
-I also timed the two cards' frame counters against my PC's clock over 150 seconds:
+Steering gets a two-stage answer
+======
 
-![Frame-counter rates of boards B and C against the host PC's clock: 48,010.71 and 48,010.39 records per second, each with a plus or minus 10 Hz bar for the host clock's absolute uncertainty, and a dashed line at the nominal 48,000.](/images/bma/p08-link-rate-light.svg){: .only-light}
-![Frame-counter rates of boards B and C against the host PC's clock: 48,010.71 and 48,010.39 records per second, each with a plus or minus 10 Hz bar for the host clock's absolute uncertainty, and a dashed line at the nominal 48,000.](/images/bma/p08-link-rate-dark.svg){: .only-dark}
+The data wire gets samples out. Steering needs a control path in the other direction: a `BMST` request to the main board's receiver, followed by `BMSA` replies naming the same beam, direction and request sequence.
 
-Both boards read about 220 ppm above 48 kHz, but my PC's clock is not disciplined by PTP or GPS, so the bars are as wide as the whole offset and some of it may be my PC's crystal. The two boards cannot be told apart at roughly 20 ppm, and the 0.3 Hz between them comes from one run. The transmitter sends one frame per 512 Cyclone audio-clock edges, so a 24.576 MHz clock would give exactly 48 kHz, and one run against an undisciplined clock cannot say which clock, if either, is off. I am not calling this a clock error.
+The receiver stages a new delay row in an unused bank on each DSP and checks it before committing. The seven DSPs are updated in turn. That makes "the commands were acknowledged" and "the result passed verification" two separate events, so the receiver sends two replies: `ack`, then `verified` or `degraded`.
 
-What I cannot yet say is what the ring carries. It is not yet shown to be microphone audio. The eight lanes correlate with each other at 0.92 to 0.98 and a tone near 103 Hz dominates. I have not mapped which microphone is which lane, and a lane-map search against the measured 121-microphone layout was inconclusive, leaning toward a fixed skew per lane. These records are eight lanes, not the 32 or 64 streams of the egress daemon's adaptive mode, and Dante is not in this path at all.
+On December 3 I sent one test request to board C for beam slot 0, direction cell 72: azimuth 0 degrees, elevation 30 degrees. The request left at 22:53:45.989 UTC. An `ack` arrived **940.128 ms** later, followed by `verified` at **1,664.575 ms**. Both replies matched the request and reported status 0 with mask `0x7f`, all seven DSPs.
 
-A script now flashes the Cyclone, arms the link, starts the sender and registers a watchdog. The ring-enable step is lost on a power cycle.
-
-I also replayed one capture through the hub's estimator. 91.7% of the windows failed the coherence gate and 5.6% produced a bearing, and those bearings are not evidence of direction.
+Those are measured control-response times, not audio latency. The track field in that request was a test identifier, not a detected sound source. The transaction established that this receiver could complete the two-stage DSP control exchange; the fixed-beam delivery check in Part 9 measures a different part of the path.
 
 GNU Radio
 ======
 
-To look at the ring's stream with better tools than my own scripts, I wrote a GNU Radio 3.10 module, `gr-bma360`, in Python with no C++ build. It reads the ring's UDP stream, decodes the hub's metadata packets and estimates pairwise lane delays with GCC-PHAT. It exports a capture to SigMF and back byte for byte, and it bridges lanes and metadata over ZeroMQ.
+I wrote a GNU Radio 3.10 module, `gr-bma360`, in Python with no C++ build. Its file source decodes saved ring captures and hub metadata and estimates pairwise lane delays with GCC-PHAT. It also exports a capture to SigMF and back byte for byte, and bridges lanes and metadata over ZeroMQ.
 
-The module has 148 host tests covering the kernels, a ZeroMQ loopback with real sockets, the fake-API wrappers, the flowgraph YAML and the package itself. Replaying one capture of 27,432 packets and 960,120 records produced no lost packets, no frame-counter gaps and no header mismatches, and the SigMF exports validate with the official package. The block wrapper tests use a fake GNU Radio API, so I also checked against a real GNU Radio 3.10.12 install: `grcc` compiles all three example flowgraphs, and the file-replay flowgraph runs to completion on a capture. I have not opened them in the GRC editor.
+The module has 148 host tests (kernels, ZeroMQ loopback, fake-API wrappers, flowgraph YAML checks and a package check), with real loopback sockets for the ZeroMQ bridge. Replaying one capture of 27,432 packets and 960,120 records gave no lost packets, frame-counter gaps or header mismatches. The SigMF exports validate with the official package. Under a real GNU Radio 3.10.12 install, `grcc` compiles all three example flowgraphs, and the file-replay flowgraph runs to completion on a capture.
 
-The bridge fans out per-lane packets, so the module decodes those as well. To check the live stream I first read 150 seconds of it with a standalone numpy script: 1,646,068 packets, 7.2 million samples per lane, no lost packets and no frame-counter gaps. The module itself has only replayed that saved capture, through its file source and into the delay estimator, in 34 seconds. Its live UDP source has so far been exercised only by the kernel tests.
+The bridge also fans out per-lane packets, so the module decodes those too. In an exploratory host capture, I read 150 seconds of the live stream with a standalone numpy script: 1,646,068 packets, 7.2 million samples per lane, no lost packets and no frame-counter gaps. The module replayed that saved capture through its file source into the delay estimator in 34 seconds.
 
-Where the module earned its keep was in showing that the lane delays do not hold still. Across six captures the median correlation peak is only 0.08 to 0.09, and the lag between lanes 0 and 1 swings across the range below. Only lanes 6 and 7 are steady:
-
-![Left: the lane 0 to 1 lag across six captures spans from minus 7.6 to plus 3.3 samples. Right: of the 28 lane pairs, at most 4 keep 80 percent of their windows within one sample of their median in the best of six captures, and 2 do in the saved live capture over 1,500 windows.](/images/bma/p08-lane-delays-light.svg){: .only-light}
-![Left: the lane 0 to 1 lag across six captures spans from minus 7.6 to plus 3.3 samples. Right: of the 28 lane pairs, at most 4 keep 80 percent of their windows within one sample of their median in the best of six captures, and 2 do in the saved live capture over 1,500 windows.](/images/bma/p08-lane-delays-dark.svg){: .only-dark}
-
-The lane-map search leans toward a fixed skew per lane, which would make it a property of the hardware. An earlier onset-estimator test found that the lag depends on where the sound comes from, which points to the sound field. The two disagree, so I cannot recover the lane-to-microphone map from this data. A real-audio test against a known bearing would settle it. Until then the lane delays are relative and uncalibrated, and the module is not yet installed into GNU Radio proper.
-
-Part 9 is the path that runs today: the hub and the dashboard, on the stock Dante stream.
+The exploratory delay analysis shows how the lane pairs behaved in these captures. Across six captures the median correlation peak is 0.08 to 0.09, and at most 4 of the 28 lane pairs keep 80% of their windows within one sample of their median. The lane 0 to 1 lag swings from +3.3 to -7.6 samples between captures. In the module's replay of the saved live capture, 2 of 28 pairs are steady over 1,500 windows. These are relative, uncalibrated lane delays, rather than bearings.

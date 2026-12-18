@@ -3,16 +3,16 @@ layout: single
 title: "BMA360, Part 9: From Dante Packets to the Web Dashboard"
 header:
   og_image: bma/og/bma360-part-9.png
-excerpt: "Two tiles feed a Windows hub over the stock Dante output. Packet decoding, gap handling, classification, bearings, the dashboard, and a decoder test you can run without the hardware."
+excerpt: "From stock Dante packets to a web dashboard, then a fixed beam delivered to the analyzer through the custom path. Packet decoding, gap handling, model opinions, and steering labels that survive the publisher."
 tags:
   - Hardware
   - Audio
   - BMA360
 ---
 
-On November 19 both tiles were sending eight channels at 3,000 packets per second with no gaps. Early on November 20 a snapshot of the hub's fleet feed showed **two arrays, two bearing rays, and zero fused tracks**. Each tile could say where a sound came from. Together they could not agree on where it was. This part is about how the audio gets from the tiles to that feed, and what the dashboard makes of it.
+On November 19 both tiles were sending eight channels at 3,000 packets per second with no gaps. Early on November 20 a snapshot of the hub's fleet feed showed **two arrays, two bearing rays, and zero fused tracks**. This part is about how the audio gets from the tiles to that feed, and what the dashboard makes of it.
 
-Everything here runs on the Brooklyn-3 cards' stock Dante output. It does not use the wire from Part 8.
+The November pipeline and dashboard captures below use the Brooklyn-3 cards' stock Dante output, not the wire from Part 8. A later section follows a fixed-beam delivery check through the custom path.
 
 The pipeline
 ======
@@ -32,7 +32,7 @@ A bridge per tile repacks the channels I select into 256-sample blocks, about 5.
 ![Timeline: a full 256-sample block, then a 240-sample block flushed short at index 1240 when a 16-sample packet is lost, then the next block starting at 1256 with gap_before set.](/images/bma/p09-reblock-light.svg){: .only-light}
 ![Timeline: a full 256-sample block, then a 240-sample block flushed short at index 1240 when a 16-sample packet is lost, then the next block starting at 1256 with gap_before set.](/images/bma/p09-reblock-dark.svg){: .only-dark}
 
-A supervisor runs one bridge per tile and restarts any that die. It reports packet arrival, nonzero audio and calibrated level as three separate things, because a stream can arrive perfectly and still be silent. On November 19 it read zero loss.
+A supervisor runs one bridge per tile and restarts any that die. It reports packet arrival, nonzero audio and level as three separate things, because a stream can arrive perfectly and still be silent. On November 19 it reported zero packet loss.
 
 On the WSL side the audio splits. A mono branch feeds BirdNET, and an analysis branch does levels, spectra and multichannel classification, gating on activity and logging each detection along with where it came from.
 
@@ -43,12 +43,10 @@ Direction is a third branch. With direction estimation on and a mic map configur
 
 Every record carries a sample index, an epoch, the registry's clock domain and quality flags. The stock stream has no PTP timestamp, so `t_ns` and `epoch_ns` are null, and a host wall time rides along only for class hints.
 
-That last detail is why nothing fused. The fleet feed says so itself:
+In the snapshot, both units were `clock_local` and zero tracks fused:
 
 ![Fleet feed at 2026-11-20 03:20:47 UTC: 2 rays, 2 per-array bearing tracks, 0 fused tracks, not_fused_reason=clock_local on both units, hub log clock_rebooted=2.](/images/bma/p09-fleet-snapshot-light.svg){: .only-light}
 ![Fleet feed at 2026-11-20 03:20:47 UTC: 2 rays, 2 per-array bearing tracks, 0 fused tracks, not_fused_reason=clock_local on both units, hub log clock_rebooted=2.](/images/bma/p09-fleet-snapshot-dark.svg){: .only-dark}
-
-The hub has a restart guard. If a unit's sample index, after a restart, lands more than 60 seconds off the shared timeline, the guard marks the unit clock-local and refuses to fuse it. Both units show `clock_local`, and the hub's log counts two clock reboots. That guard is my first suspect.
 
 The dashboard
 ======
@@ -58,21 +56,21 @@ To see all this I wrote a Python web service that tails the analysis logs and th
 ![Live view: 60-second waterfall, spectrum with peak hold, per-beam level rose and beam list, and latest detections.](/images/bma/p09-live-light.png){: .only-light}
 ![Live view: 60-second waterfall, spectrum with peak hold, per-beam level rose and beam list, and latest detections.](/images/bma/p09-live-dark.png){: .only-dark}
 
-The live view shows the last 60 seconds as a waterfall, with one small waterfall per beam underneath. The 100% on the top detection is not a confidence. That score is routinely saturated on screen, I have not traced why, and it is only good for ranking detections.
+The live view shows the last 60 seconds as a waterfall, with one small waterfall per beam underneath. BirdNET scores are uncalibrated ranking scores.
 
 <video class="bma-av" controls muted loop playsinline preload="none" poster="/images/bma/p09-waterfall-poster.png">
   <source src="/files/bma/p09-waterfall.webm" type="video/webm">
   <source src="/files/bma/p09-waterfall.mp4" type="video/mp4">
 </video>
 
-Here are fifteen seconds of that waterfall for array 1, the mean of its eight Dante channels, on the evening of November 20. The dots near 4 kHz and the vertical streaks below 8 kHz are birds. The band near 16 kHz is there all the time.
+Here are fifteen seconds of that waterfall for array 1, the mean of its eight Dante channels, on the evening of November 20. Dots appear near 4 kHz and vertical streaks below 8 kHz. The band near 16 kHz is there all the time.
 
 ![Detections list: 24-hour histogram by class, filter chips, and rows of BirdNET detections with beam and score.](/images/bma/p09-det-light.png){: .only-light}
 ![Detections list: 24-hour histogram by class, filter chips, and rows of BirdNET detections with beam and score.](/images/bma/p09-det-dark.png){: .only-dark}
 
-The detections list was mostly a Red-bellied Woodpecker that morning. The scores are BirdNET's own and are uncalibrated.
+BirdNET labelled most detections that morning Red-bellied Woodpecker.
 
-Positions come only from the hub. The dashboard used to read `/api/v2/targets`, but nothing produces that any more, so the targets panel reads the fleet feed. It shows loading, unavailable, live, stale and "live, no tracks" as five distinct states, because "nothing is tracked" and "I have lost the feed" should never look the same. The spectrum goes stale after 3 seconds and the fleet feed after 5.
+Positions come only from the hub. The targets panel reads the fleet feed and shows loading, unavailable, live, stale and "live, no tracks" as five distinct states, because "nothing is tracked" and "I have lost the feed" should never look the same. The spectrum goes stale after 3 seconds and the fleet feed after 5.
 
 ![Targets panel: two arrays, no fused tracks; bma1 not fused because the hub clock is local, bma2 listening with nothing heard.](/images/bma/p09-targets-light.png){: .only-light}
 ![Targets panel: two arrays, no fused tracks; bma1 not fused because the hub clock is local, bma2 listening with nothing heard.](/images/bma/p09-targets-dark.png){: .only-dark}
@@ -105,9 +103,9 @@ These are detection clips the hub saved from array 1, one Dante channel each, th
     <source src="/files/bma/p09-clip-carolina-wren.opus" type="audio/ogg; codecs=opus">
     <source src="/files/bma/p09-clip-carolina-wren.mp3" type="audio/mpeg">
   </audio>
-  <img class="only-light" src="/images/bma/p09-clip-carolina-wren-spec-light.png" alt="Spectrogram of the Carolina Wren clip: three repeated phrases between 2 and 5 kHz.">
-  <img class="only-dark" src="/images/bma/p09-clip-carolina-wren-spec-dark.png" alt="Spectrogram of the Carolina Wren clip: three repeated phrases between 2 and 5 kHz.">
-  <figcaption>Carolina Wren, November 20, 14:25 UTC, channel 7. Three phrases of the song between 2 and 5 kHz.</figcaption>
+  <img class="only-light" src="/images/bma/p09-clip-carolina-wren-spec-light.png" alt="Spectrogram of the clip BirdNET labelled Carolina Wren: three repeated phrases between 2 and 5 kHz.">
+  <img class="only-dark" src="/images/bma/p09-clip-carolina-wren-spec-dark.png" alt="Spectrogram of the clip BirdNET labelled Carolina Wren: three repeated phrases between 2 and 5 kHz.">
+  <figcaption>BirdNET label: Carolina Wren, November 20, 14:25 UTC, channel 7. Three phrases between 2 and 5 kHz.</figcaption>
 </figure>
 
 <figure class="bma-av">
@@ -115,9 +113,9 @@ These are detection clips the hub saved from array 1, one Dante channel each, th
     <source src="/files/bma/p09-clip-hairy-woodpecker.opus" type="audio/ogg; codecs=opus">
     <source src="/files/bma/p09-clip-hairy-woodpecker.mp3" type="audio/mpeg">
   </audio>
-  <img class="only-light" src="/images/bma/p09-clip-hairy-woodpecker-spec-light.png" alt="Spectrogram of the Hairy Woodpecker clip: short broadband calls near 5-6 kHz.">
-  <img class="only-dark" src="/images/bma/p09-clip-hairy-woodpecker-spec-dark.png" alt="Spectrogram of the Hairy Woodpecker clip: short broadband calls near 5-6 kHz.">
-  <figcaption>Hairy Woodpecker, November 20, 15:53 UTC, channel 6. Sharp single calls near 5 to 6 kHz. This one was quiet, so the noise floor is loud.</figcaption>
+  <img class="only-light" src="/images/bma/p09-clip-hairy-woodpecker-spec-light.png" alt="Spectrogram of the clip BirdNET labelled Hairy Woodpecker: short broadband calls near 5-6 kHz.">
+  <img class="only-dark" src="/images/bma/p09-clip-hairy-woodpecker-spec-dark.png" alt="Spectrogram of the clip BirdNET labelled Hairy Woodpecker: short broadband calls near 5-6 kHz.">
+  <figcaption>BirdNET label: Hairy Woodpecker, November 20, 15:53 UTC, channel 6. Sharp single calls near 5 to 6 kHz. This one was quiet, so the noise floor is loud.</figcaption>
 </figure>
 
 <figure class="bma-av">
@@ -127,13 +125,13 @@ These are detection clips the hub saved from array 1, one Dante channel each, th
   </audio>
   <img class="only-light" src="/images/bma/p09-clip-white-throated-sparrow-spec-light.png" alt="Spectrogram of the clip BirdNET labelled White-throated Sparrow: short sharp calls, no whistled song.">
   <img class="only-dark" src="/images/bma/p09-clip-white-throated-sparrow-spec-dark.png" alt="Spectrogram of the clip BirdNET labelled White-throated Sparrow: short sharp calls, no whistled song.">
-  <figcaption>BirdNET called this a White-throated Sparrow at 0.99, November 19, 22:00 UTC, channel 7. The spectrogram shows sharp single calls like the woodpecker's above and none of the sparrow's whistles, so I don't believe the label. Uncalibrated scores do this.</figcaption>
+  <figcaption>BirdNET called this a White-throated Sparrow at 0.99, November 19, 22:00 UTC, channel 7. The spectrogram shows sharp single calls like the clip above and none of the sparrow's whistles, so I don't believe the label. Uncalibrated scores do this.</figcaption>
 </figure>
 
 Reviewing a detection
 ======
 
-A score is only a guess, so the dashboard has a review view for going through detections one at a time. This is a 15-second screen recording of one: a Northern Flicker that BirdNET scored 0.82, uncalibrated, on beam 8 on November 21.
+A score is only a guess, so the dashboard has a review view for going through detections one at a time. This is a 15-second screen recording of one: a detection BirdNET labelled Northern Flicker and scored 0.82, uncalibrated, on beam 8 on November 21.
 
 <video class="bma-av" controls muted loop playsinline preload="none" poster="/images/bma/p09-review-poster.png">
   <source src="/files/bma/p09-review.webm" type="video/webm">
@@ -172,6 +170,26 @@ Clip audio is an option, and even with it on a speech guard has to clear each cl
 | a human-voice verdict, entered through the API or command line | deletes the clip immediately |
 
 The verdict stays in every case, so a label can outlive the audio it describes. And I listen to every clip myself before it goes into a post like this one.
+
+A fixed beam reaches the analyzer
+======
+
+The custom path from Part 8 also reached the hub's analysis input. In a 30-second service check on December 2, from 20:33:32 to 20:34:02 UTC, the hub received **1,460,714 additional frames from board B**, with no increase in its lost-frame or gap counters during that interval. The sender boot ID stayed the same.
+
+At both ends of the check, the hub reported beam 1 as `live`, with 121 microphones and a fixed direction of azimuth 0 degrees, elevation 30 degrees. Its track ID was null: this was a held beam, not a beam following a detected source. The hub forwarded the samples to the spectrum service and analyzer; the analyzer completed ten more BirdNET windows, six Perch windows and six sound-tagging windows.
+
+That check established fixed-beam delivery and analyzer execution, not acoustic or species accuracy. The classifier records carry `model_opinion` and identify beam slot 1. They do not establish a tracked source or a historical direction for each classification window.
+
+Keeping the steering label with the status
+======
+
+The two-stage steering reply from Part 8 creates another bookkeeping problem. After an `ack`, the sender can mark a beam's steering label `provisional`; successful verification makes it `confirmed`. A later degraded result needs a correction tied to the same boot and steering sequence, rather than silently leaving the earlier label in place.
+
+These are steering labels, not classifier confidence. `confirmed` describes the control exchange; BirdNET's species label remains a model opinion.
+
+I carried `steer_seq`, `label_state` and the correction records through the publisher. Corrections are sent when they change even if the audio-status rows have not changed. Clearing the correction list is also an update, and reconnecting republishes the current state instead of relying on what the previous connection sent.
+
+The host tests exercise those cases with generated records, including expiry, clearing and reconnect without fresh audio. On December 4 I installed the publisher update, checked its deployed file hashes and observed a two-minute log window after the restart. That receipt had an empty beam list and zero forwarded samples: it documents the publisher installation, separately from December 2's measured fixed-beam delivery.
 
 A decoder test you can run without a tile
 ======
