@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "BMA360, Part 14: Training the First Ants"
+permalink: /posts/2026/12/bma360-part-14/
 header:
   og_image: bma/og/bma360-part-14.png
 excerpt: "On December 14 and 15 I trained the first two models to sit beside ant 0: a small integer scorer for the Zynq and a full-size mushroom body built for the hub. On a held-out day neither one clearly beats the untrained score, and a new gate stops a model like that from being built for the card."
@@ -10,7 +11,7 @@ tags:
   - BMA360
 ---
 
-Part 10 ended with FlyBrain on the array as one untrained score, ant 0. On December 14 and 15 I trained the first two models to sit beside it. On a day they never saw, neither one clearly beats it.
+After the walk in [Part 13](/posts/2026/12/bma360-part-13/), this part goes back to FlyBrain. Part 10 ended with it on the array as one untrained score, ant 0. On December 14 and 15 I trained the first two models to sit beside it. On a day they never saw, neither one clearly beats it.
 
 This part rests on the hub's training records from both arrays, December 9 to 15, and on labels that are weak. The vehicle, bird and "other" classes come from the hub's own BirdNET detections joined onto the tracks, not from me listening. My own labels, as of a November count, are 87 clips, all birds, picked out by a bird model in the first place, so they can't be used to test anything here. Every test result below is one held-out day: bma1 on December 15.
 
@@ -74,4 +75,6 @@ The held-out day isn't like the training days. In a tuning run that held back bm
 
 That's the real limit here. The only labels at scale are another model's guesses, and there's one array-day to test on. I also tried a novelty detector with a decaying memory of what each array has heard. It flags sounds it hasn't heard before, which is what it's for, but that doesn't line up with any of the classes.
 
-So on the array, as of December 15, FlyBrain is still one untrained activity score. Two trained models exist, and neither one is turned on. What would change that is labels that come from something other than a model. Part 15 tries the other route, a simulator where the truth is known, and checks it against real beam audio.
+So on the array, as of December 15, FlyBrain is still one untrained activity score. Two trained models exist, and neither one is turned on. What would change that is labels that come from something other than a model.
+
+Part 15 tries the other route, a simulator where the truth is known, and checks it against real beam audio.

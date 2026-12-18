@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "BMA360, Part 15: Real Beam Audio Against the Simulator"
+permalink: /posts/2026/12/bma360-part-15/
 header:
   og_image: bma/og/bma360-part-15.png
 excerpt: "On December 15 I recorded 35 minutes of real beam audio from bma1 and checked the simulator's footsteps against it, with a test I committed before the first simulated number. It fails for all three audio ants, and on the bird ant's features a classifier tells real from simulated almost perfectly."
@@ -10,7 +11,7 @@ tags:
   - BMA360
 ---
 
-Part 13 ended with a simulator that couldn't pass its own realism check on direction maps. The three feature ants from Part 10 don't read maps, though: they read beam audio. So on December 15 I recorded real beam audio from bma1 to check that side too. It fails there as well, and for the bird ant it fails by a wide margin.
+[Part 14](/posts/2026/12/bma360-part-14/) ended looking for labels that don't come from another model. A simulator gives those, if it's realistic, and Part 13 ended with one that couldn't pass its own realism check on direction maps. The three feature ants from Part 10 don't read maps, though: they read beam audio. So on December 15 I recorded real beam audio from bma1 to check that side too. It fails there as well, and for the bird ant it fails by a wide margin.
 
 This part rests on one 35-minute recording of beam 1 on bma1, from 01:12 to 01:47 UTC on December 15 (the evening of the 14th my time), and on a test I committed and pushed before the first simulated number it scores was computed. Every run prints the test's checksum first, so a changed threshold would show. The raw audio never left the hub, and it was deleted at 02:19 UTC, about 67 minutes after the recording started. Before anything was scored, an audio tagger checked 421 windows for speech and one was dropped.
 
