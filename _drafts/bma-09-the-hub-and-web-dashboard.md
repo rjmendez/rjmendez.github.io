@@ -12,7 +12,7 @@ tags:
 
 On November 19 both tiles were sending eight channels at 3,000 packets per second with no gaps. Early on November 20 a snapshot of the hub's fleet feed showed **two arrays, two bearing rays, and zero fused tracks**. This part is about how the audio gets from the tiles to that feed, and what the dashboard makes of it.
 
-The November pipeline and dashboard captures below use the Brooklyn-3 cards' Dante output, which most likely carried eight of the vendor's formed beams (Part 7), not the wire from Part 8. A later section follows a fixed-beam delivery check through the custom path.
+The November pipeline and dashboard captures below use the Brooklyn-3 cards' Dante output, not the wire from Part 8. By then the eight channels were most likely eight raw microphones from one ring, matrix inputs 14 to 21, not the vendor's formed beams from Part 7: once my own boot no longer loaded the DSPs, the beam inputs went silent, and my notes from November 13 to 25 show both cards routed to the raw microphones instead. A later section follows a fixed-beam delivery check through the custom path.
 
 The pipeline
 ======
@@ -100,7 +100,7 @@ The dashboard can also play what the array hears. The listening engine steers a 
 What it hears
 ======
 
-These are detection clips the hub saved from array 1, one Dante channel each, through the vendor's Dante path. Clip audio was on, and the speech guard (below) cleared every one. I high-passed them at 1 kHz and turned them up a lot, by 33 to 52 dB, so they're audible on a laptop. I didn't beamform them myself, but if the board ran the route from Part 7, each channel is one of the vendor's fixed beams, not a single microphone. The species names are BirdNET's labels, not mine.
+These are detection clips the hub saved from array 1, one Dante channel each, through the vendor's Dante path. Clip audio was on, and the speech guard (below) cleared every one. I high-passed them at 1 kHz and turned them up a lot, by 33 to 52 dB, so they're audible on a laptop. I didn't beamform them, and with the routing above each channel is most likely a single raw microphone, not one of the vendor's beams. The species names are BirdNET's labels, not mine.
 
 <figure class="bma-av">
   <audio controls preload="none">
@@ -135,7 +135,7 @@ These are detection clips the hub saved from array 1, one Dante channel each, th
 Reviewing a detection
 ======
 
-A score is only a guess, so the dashboard has a review view for going through detections one at a time. This is a 15-second screen recording of one: a detection BirdNET labelled Northern Flicker and scored 0.82, uncalibrated, on beam 8 on November 21.
+A score is only a guess, so the dashboard has a review view for going through detections one at a time. This is a 15-second screen recording of one: a detection BirdNET labelled Northern Flicker and scored 0.82, uncalibrated, on the channel the dashboard calls beam 8, on November 21.
 
 <video class="bma-av" controls muted loop playsinline preload="none" poster="/images/bma/p09-review-poster.png">
   <source src="/files/bma/p09-review.webm" type="video/webm">

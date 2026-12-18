@@ -66,7 +66,7 @@ The captures can't say what's upstream of the Dante card, but the board's routin
 - **My route filled it.** A small replacement boot application, a shell script that sets the FPGA's routing matrix, sends matrix inputs 1 to 8 to the eight Dante outputs. The vendor's table names those inputs Beam 2 to Beam 9. Input 0, Beam 1, reads exact zero, and the raw microphones sit on other inputs.
 - **The beams were left at their defaults.** The stock boot never sends the DSPs a beam configuration, and my route only sets the matrix and the safety mute, so the DSPs run their built-in eight-beam ring. On October 11 that ring measured 0.92 to 0.96 between neighbours and 0.73 between beams 1 and 8.
 
-I have no record of the board's routing on November 3 itself. So this is inference: if the board still ran my route that day, the eight channels are eight of the vendor's formed beams, not microphones. Their correlations look like the October 11 ring's, which fits, though it doesn't prove it.
+My notes from the morning of November 3 show that route, inputs 1 to 8 on the eight Dante outputs. The same day I briefly routed the pre-echo-cancel beam stages instead, then put it back, and I don't have the capture times. So the eight channels are most likely eight of the vendor's formed beams, not microphones, but I can't say which of the two beam stages each capture caught. Their correlations look like the October 11 ring's, which fits either way.
 
 The November 3 captures establish the eight-channel Dante format and its ambient signal measurements. The routing notes make it most likely that those channels carry vendor beams 2 to 9.
 
