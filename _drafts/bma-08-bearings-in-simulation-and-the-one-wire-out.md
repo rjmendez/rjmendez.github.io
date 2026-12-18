@@ -14,16 +14,14 @@ tags:
 
 By this point the hub was already getting live audio from both tiles over Dante, which is the subject of Part 9. This part covers a bearing estimator, a one-wire path from the Cyclone to the Zynq card without Dante, and the control path that asks the DSPs to change direction.
 
+None of the bearings here comes from a real sound at a known position: the estimator ran on generated signals, on live streams with no known source, and on a replayed capture. The link and steering results are runs on real boards.
+
 ![The main board's SMSC LAN9500A Ethernet PHY beside the Power-over-Ethernet input section](/images/BMA360_LAN9500_ethernet.jpg)
 
 Bearings
 ======
 
-I started with the estimator, because it is the part I can check without a microphone. A direction-of-arrival estimator fed generated signals has a known right answer, so I built the whole chain around it and made it prove itself on inputs where I already knew the angle:
-
-```
-generated signal --> DOA estimator --> hub display --> bearings on a map
-```
+I started with the estimator, because it's the part I can check without a microphone. A direction-of-arrival estimator fed generated signals has a known right answer, so I built the whole chain around it, from generated signal through the estimator and the hub display to bearings on a map, and made it prove itself on inputs where I already knew the angle:
 
 ![Top-down sketch of three tiles, each turning a sound into one bearing; the bearings cross at the source and successive fixes form a track. Labeled simulated, generated signals.](/images/bma/bearing-crossing-light.svg){: .only-light}
 ![Top-down sketch of three tiles, each turning a sound into one bearing; the bearings cross at the source and successive fixes form a track. Labeled simulated, generated signals.](/images/bma/bearing-crossing-dark.svg){: .only-dark}
@@ -35,20 +33,20 @@ I also pointed a host-side "virtual edge" at the live vendor-path streams. In th
 An egress daemon of my own
 ======
 
-On the stock image the Zynq's PL packetizes the audio somewhere the processor cannot read. So I wrote my own egress daemon, `bma_egressd`, with pluggable sources:
+On the stock image the Zynq's PL packetizes the audio somewhere the processor can't read. So I wrote my own egress daemon, `bma_egressd`, with pluggable sources:
 
-```
-bma_egressd sources:
-  synthetic   -> framing/transport tests
-  zynq-pl     -> PL ring reader for the Cyclone link (below)
-```
+- **`synthetic`.** For framing and transport tests.
+- **`zynq-pl`.** Reads the PL ring that the Cyclone link below fills.
 
 I started the synthetic source of `bma_egressd` from RAM on board A's card, under the vendor kernel, broadcasting eight synthetic streams to a receiver on my PC. The receiver saw the array announce itself with eight streams and logged 0.00% loss in that run. This exercised framing and transport on hardware with generated data.
 
 The one wire out
 ======
 
-To fill that custom source I needed a path from the Cyclone to the Zynq. The only Cyclone-to-Zynq net anyone has measured is the Cyclone's R9 pin landing on the Zynq's W13, so whatever I built had to fit on a single wire.
+To fill that custom source I needed a path from the Cyclone to the Zynq. The only Cyclone-to-Zynq net anyone has measured is the Cyclone's R9 pin landing on the Zynq's W13, so whatever I built had to fit on a single wire. Here's the whole path, with what has run at each stage:
+
+![The one-wire path: the Cyclone V's LINK1W transmitter drives one wire from R9 to W13 into the Zynq PL's LINK1W receiver, then a DDR ring on the card, a UDP sender on the card, and a host PC capture. In Icarus the transmitter's output matches the reference vector; the receiver passes RTL and open-flow checks; one board B run put 8,509,310 records into the ring with no gaps, duplicates or CRC violations, and a separate board B run captured 4,416,265 records on the host with no sequence or frame-counter gaps. Each record carries eight 24-bit lanes.](/images/bma/p08-one-wire-path-light.svg){: .only-light}
+![The one-wire path: the Cyclone V's LINK1W transmitter drives one wire from R9 to W13 into the Zynq PL's LINK1W receiver, then a DDR ring on the card, a UDP sender on the card, and a host PC capture. In Icarus the transmitter's output matches the reference vector; the receiver passes RTL and open-flow checks; one board B run put 8,509,310 records into the ring with no gaps, duplicates or CRC violations, and a separate board B run captured 4,416,265 records on the host with no sequence or frame-counter gaps. Each record carries eight 24-bit lanes.](/images/bma/p08-one-wire-path-dark.svg){: .only-dark}
 
 I called it LINK1W. Version 1 is Manchester, one cell per 24.576 MHz clock, one frame per 48 kHz tick, each frame carrying eight 24-bit words:
 
@@ -75,7 +73,11 @@ The data wire gets samples out. Steering needs a control path in the other direc
 
 The receiver stages a new delay row in an unused bank on each DSP and checks it before committing. The seven DSPs are updated in turn. That makes "the commands were acknowledged" and "the result passed verification" two separate events, so the receiver sends two replies: `ack`, then `verified` or `degraded`.
 
-On December 3 I sent one test request to board C for beam slot 0, direction cell 72: azimuth 0 degrees, elevation 30 degrees. The request left at 22:53:45.989 UTC. An `ack` arrived **940.128 ms** later, followed by `verified` at **1,664.575 ms**. Both replies matched the request and reported status 0 with mask `0x7f`, all seven DSPs.
+On December 3 I sent one test request to board C for beam slot 0, direction cell 72: azimuth 0 degrees, elevation 30 degrees. The request left at 22:53:45.989 UTC:
+
+- **`ack`.** Arrived **940.128 ms** later.
+- **`verified`.** Arrived at **1,664.575 ms**.
+- **Both replies.** They matched the request and reported status 0 with mask `0x7f`, all seven DSPs.
 
 Those are measured control-response times, not audio latency. The track field in that request was a test identifier, not a detected sound source. The transaction established that this receiver could complete the two-stage DSP control exchange; the fixed-beam delivery check in Part 9 measures a different part of the path.
 
@@ -84,8 +86,13 @@ GNU Radio
 
 I wrote a GNU Radio 3.10 module, `gr-bma360`, in Python with no C++ build. Its file source decodes saved ring captures and hub metadata and estimates pairwise lane delays with GCC-PHAT. It also exports a capture to SigMF and back byte for byte, and bridges lanes and metadata over ZeroMQ.
 
-The module has 148 host tests (kernels, ZeroMQ loopback, fake-API wrappers, flowgraph YAML checks and a package check), with real loopback sockets for the ZeroMQ bridge. Replaying one capture of 27,432 packets and 960,120 records gave no lost packets, frame-counter gaps or header mismatches. The SigMF exports validate with the official package. Under a real GNU Radio 3.10.12 install, `grcc` compiles all three example flowgraphs, and the file-replay flowgraph runs to completion on a capture.
+The bridge also fans out per-lane packets, so the module decodes those too. Here's what I've checked:
 
-The bridge also fans out per-lane packets, so the module decodes those too. In an exploratory host capture, I read 150 seconds of the live stream with a standalone numpy script: 1,646,068 packets, 7.2 million samples per lane, no lost packets and no frame-counter gaps. The module replayed that saved capture through its file source into the delay estimator in 34 seconds.
+- **Host tests.** 148 of them (kernels, ZeroMQ loopback, fake-API wrappers, flowgraph YAML checks and a package check), with real loopback sockets for the ZeroMQ bridge.
+- **Replay.** One capture of 27,432 packets and 960,120 records gave no lost packets, frame-counter gaps or header mismatches. The SigMF exports validate with the official package.
+- **Real GNU Radio.** Under a GNU Radio 3.10.12 install, `grcc` compiles all three example flowgraphs, and the file-replay flowgraph runs to completion on a capture.
+- **The live stream.** In an exploratory host capture, I read 150 seconds of it with a standalone numpy script: 1,646,068 packets, 7.2 million samples per lane, no lost packets and no frame-counter gaps. The module replayed that saved capture through its file source into the delay estimator in 34 seconds.
 
 The exploratory delay analysis shows how the lane pairs behaved in these captures. Across six captures the median correlation peak is 0.08 to 0.09, and at most 4 of the 28 lane pairs keep 80% of their windows within one sample of their median. The lane 0 to 1 lag swings from +3.3 to -7.6 samples between captures. In the module's replay of the saved live capture, 2 of 28 pairs are steady over 1,500 windows. These are relative, uncalibrated lane delays, rather than bearings.
+
+Part 9 follows the Dante audio that already leaves the tiles, through the hub and into the web dashboard, and then a fixed beam through the custom path to the analyzer.

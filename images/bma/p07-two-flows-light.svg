@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="284" viewBox="0 0 1000 284" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker></defs>
+<text x="20" y="24" font-weight="600" font-size="14">Two transmit flows, one stream (capture C)</text>
+<text x="20" y="66" font-size="13" font-weight="600" fill="#2c6cb0">flow 1</text>
+<rect x="120.0" y="46" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#2c6cb0" stroke-width="1.5"/>
+<text x="195.0" y="65" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">0–15</text>
+<rect x="272.0" y="46" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#2c6cb0" stroke-width="1.5"/>
+<text x="347.0" y="65" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">16–31</text>
+<rect x="424.0" y="46" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#2c6cb0" stroke-width="1.5"/>
+<text x="499.0" y="65" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">32–47</text>
+<rect x="576.0" y="46" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#2c6cb0" stroke-width="1.5"/>
+<text x="651.0" y="65" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">48–63</text>
+<rect x="728.0" y="46" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#2c6cb0" stroke-width="1.5"/>
+<text x="803.0" y="65" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">64–79</text>
+<text x="20" y="112" font-size="13" font-weight="600" fill="#7b3fa0">flow 2</text>
+<rect x="177.0" y="92" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#7b3fa0" stroke-width="1.5"/>
+<text x="252.0" y="111" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">6–21</text>
+<rect x="329.0" y="92" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#7b3fa0" stroke-width="1.5"/>
+<text x="404.0" y="111" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">22–37</text>
+<rect x="481.0" y="92" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#7b3fa0" stroke-width="1.5"/>
+<text x="556.0" y="111" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">38–53</text>
+<rect x="633.0" y="92" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#7b3fa0" stroke-width="1.5"/>
+<text x="708.0" y="111" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">54–69</text>
+<rect x="785.0" y="92" width="150.0" height="30" rx="3" fill="#f7f9fc" stroke="#7b3fa0" stroke-width="1.5"/>
+<text x="860.0" y="111" text-anchor="middle" font-size="11" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#555555">70–85</text>
+<line x1="120.0" y1="84" x2="177.0" y2="84" stroke="#b8860b" stroke-width="2"/>
+<text x="183.0" y="88" font-size="11.5" fill="#b8860b">6-frame offset</text>
+<line x1="120.0" y1="80" x2="120.0" y2="88" stroke="#b8860b" stroke-width="2"/>
+<line x1="177.0" y1="80" x2="177.0" y2="88" stroke="#b8860b" stroke-width="2"/>
+<line x1="528.5" y1="124" x2="528.5" y2="163" stroke="#555555" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="20" y="186" font-size="13" font-weight="600" fill="#2e7d32">merged</text>
+<rect x="120.0" y="166" width="817.0" height="30" rx="3" fill="#fdf8ee" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="528.5" y="185" text-anchor="middle" font-size="12">one stream, ordered by frame index, overlapping samples kept once</text>
+<line x1="120.0" y1="214" x2="937.0" y2="214" stroke="#9a9a9a"/>
+<line x1="120.0" y1="214" x2="120.0" y2="219" stroke="#9a9a9a"/>
+<text x="120.0" y="232" text-anchor="middle" font-size="11" fill="#555555">0</text>
+<line x1="272.0" y1="214" x2="272.0" y2="219" stroke="#9a9a9a"/>
+<text x="272.0" y="232" text-anchor="middle" font-size="11" fill="#555555">16</text>
+<line x1="424.0" y1="214" x2="424.0" y2="219" stroke="#9a9a9a"/>
+<text x="424.0" y="232" text-anchor="middle" font-size="11" fill="#555555">32</text>
+<line x1="576.0" y1="214" x2="576.0" y2="219" stroke="#9a9a9a"/>
+<text x="576.0" y="232" text-anchor="middle" font-size="11" fill="#555555">48</text>
+<line x1="728.0" y1="214" x2="728.0" y2="219" stroke="#9a9a9a"/>
+<text x="728.0" y="232" text-anchor="middle" font-size="11" fill="#555555">64</text>
+<line x1="880.0" y1="214" x2="880.0" y2="219" stroke="#9a9a9a"/>
+<text x="880.0" y="232" text-anchor="middle" font-size="11" fill="#555555">80</text>
+<text x="937.0" y="209" text-anchor="end" font-size="11" fill="#555555">frame index</text>
+<text x="20" y="256" font-size="12" fill="#555555">Each packet carries 16 frames of 8 channels. Where the flows overlap, all eight channels match bit for bit.</text>
+<text x="20" y="272" font-size="12" fill="#555555">The offset between the flows differs from capture to capture.</text>
+</svg>
