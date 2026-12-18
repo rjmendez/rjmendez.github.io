@@ -51,6 +51,8 @@ The walk was too rough to score the arrays, but it was clear enough to show wher
 
 I also tried holding a lone array's range fixed between updates. On two replays of the real walk none of the variants did better, so that stays off.
 
+Those changes reached the hub on December 14. The mirror candidates and the range hold are in the code but switched off, and so far only bma1 has run with any of it, because bma2 has been off since the evening of December 13.
+
 Both sides, in simulation
 ======
 
@@ -79,3 +81,5 @@ What would make the walk scorable is a known truth, so I built a simulator of it
 So the simulator can't score the arrays yet either.
 
 The walk gave the arrays one source in a roughly known place, and it showed four ways the hub was misreading them. What it couldn't give me is a scored bearing. For that I need a GPS track of the walker, or a loud fixed source in a measured spot, with maps recorded while it plays.
+
+Part 14 goes back to FlyBrain and trains the first two models to sit beside ant 0.
