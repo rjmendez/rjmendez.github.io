@@ -98,3 +98,5 @@ Everything above happened on a host or on separate FPGA boards. On December 8 I 
 - **No brain on the array yet.** A Cyclone design with a slot for the classifier fits the FPGA, using 11,894 of 113,560 logic blocks, but it has never been loaded on hardware. The mushroom-body core from this part runs on the iCE40 prototype and isn't in any BMA image. The decoder that would carry Cyclone results to the Zynq is built and passes simulation, and isn't loaded either.
 
 So on the array, as of December 8, FlyBrain is one untrained activity score. The rest is still the host and prototype work this part describes.
+
+Part 11 stands two of the tiles up in the yard.

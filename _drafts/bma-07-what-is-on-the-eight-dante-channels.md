@@ -13,7 +13,7 @@ tags:
 
 [Part 6](/posts/2026/11/bma360-part-6/) got a frame of real microphone audio out of DSP4's ring, on top of register access, level meters, loadable DSPs and my own code in an ISR. The tile's Dante output carries eight channels, and this part covers what the packet captures show on that wire.
 
-The measurements here come from three short captures of one tile's Dante output on November 3: ambient room sound, with no controlled source. What feeds those channels comes from my routing notes of October 11, not from the captures, and I mark it as inference below.
+The measurements here come from three short captures of one tile's Dante output on November 3: ambient room sound, with no controlled source. What feeds those channels comes from my routing notes of October 9 to 11, not from the captures, and I mark it as inference below.
 
 Eight channels
 ======
