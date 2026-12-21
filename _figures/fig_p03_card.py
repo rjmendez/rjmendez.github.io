@@ -97,16 +97,19 @@ def read_mtd():
     rows = [r for r in csv.DictReader(
         (ln for ln in open(DATA / "p03-card-mtd.csv", encoding="ascii") if not ln.startswith("#")))]
     sizes = {r["name"]: int(r["size_hex"], 16) for r in rows}
-    parts = list((r["name"], int(r["offset_hex"], 16), int(r["size_hex"], 16))
-                   for r in rows if r["name"] not in OVERLAYS)
-    parts.sort(key=lambda t: t[1])
+    parts = sorted(((r["name"], int(r["offset_hex"], 16), int(r["size_hex"], 16))
+                    for r in rows if r["name"] not in OVERLAYS), key=lambda t: t[1])
+    offs = {r["name"]: int(r["offset_hex"], 16) for r in rows}
+    start = {n: o for n, o, _ in parts}
+    if offs["flashall"] != 0 or offs["safeall"] != 0 or offs["image"] != start["kernel"]:
+        raise ValueError("overlay offsets disagree with the partitions they span")
     return parts, sizes
 
 
 def gaps(parts, total):
     """Unpartitioned ranges (offset, size) between and after the partitions."""
     out, end = [], 0
-    for n, o, s in parts:
+    for n, o, s in sorted(parts, key=lambda t: t[1]):
         if s <= 0:
             raise ValueError(f"partition {n} has size {s}")
         if o + s > total:

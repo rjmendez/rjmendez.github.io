@@ -22,8 +22,8 @@ def test_measured_table_has_three_gaps_at_their_offsets():
 
 
 def test_order_of_rows_does_not_matter():
-    rows = [("b", 4, 2), ("a", 0, 2), ("c", 8, 2)]
-    assert gaps(sorted(rows, key=lambda r: r[1]), 12) == [(2, 2), (6, 2), (10, 2)]
+    rows = [("b", 4, 2), ("c", 8, 2), ("a", 0, 2)]           # unsorted on purpose: gaps() sorts
+    assert gaps(rows, 12) == [(2, 2), (6, 2), (10, 2)]
 
 
 def test_leading_gap_and_packed_table():
@@ -45,3 +45,6 @@ def test_partition_past_the_flash_is_refused():
 def test_empty_partition_is_refused():
     with pytest.raises(ValueError, match=r"partition a has size 0"):
         gaps([("a", 0, 0)], 4)
+    with pytest.raises(ValueError, match=r"partition a has size -1"):
+        gaps([("a", 0, -1)], 4)
+    assert gaps([("a", 0, 1)], 4) == [(1, 3)]                 # smallest valid size: positive twin
