@@ -96,21 +96,31 @@ OVERLAYS = ("flashall", "image", "safeall")
 def read_mtd():
     rows = [r for r in csv.DictReader(
         (ln for ln in open(DATA / "p03-card-mtd.csv", encoding="ascii") if not ln.startswith("#")))]
-    parts, off = [], 0
     sizes = {r["name"]: int(r["size_hex"], 16) for r in rows}
-    for r in rows:
-        if r["name"] in OVERLAYS:
-            continue
-        s = int(r["size_hex"], 16)
-        parts.append((r["name"], off, s))
-        off += s
+    parts = list((r["name"], int(r["offset_hex"], 16), int(r["size_hex"], 16))
+                   for r in rows if r["name"] not in OVERLAYS)
+    parts.sort(key=lambda t: t[1])
     return parts, sizes
+
+
+def gaps(parts, total):
+    """Unpartitioned ranges (offset, size) between and after the partitions."""
+    out, end = [], 0
+    for _, o, s in parts:
+        if o < end:
+            raise ValueError(f"partitions overlap at {o:#x}")
+        if o > end:
+            out.append((end, o - end))
+        end = o + s
+    if end < total:
+        out.append((end, total - end))
+    return out
 
 
 def flash_map():
     parts, sizes = read_mtd()
     total = sizes["flashall"]
-    used = parts[-1][1] + parts[-1][2]
+    holes = gaps(parts, total)
     start = {n: o for n, o, _ in parts}
     assert sizes["image"] == sizes["kernel"] + sizes["rootfs"]
     assert sizes["safeall"] == start["safebootenv"]
@@ -123,7 +133,8 @@ def flash_map():
         ax.axis("off")
         for n, o, s in parts:
             ax.add_patch(_rect(o / MiB, 0, s / MiB, 1, colors[KIND[n]], p["bg"]))
-        ax.add_patch(_rect(used / MiB, 0, (total - used) / MiB, 1, p["grid"], p["bg"], hatch="//"))
+        for o, s in holes:
+            ax.add_patch(_rect(o / MiB, 0, s / MiB, 1, p["grid"], p["bg"], hatch="//"))
         inside = {"safefpga": "safefpga", "fpga": "fpga", "kernel": "kernel", "rootfs": "rootfs",
                   "userarea": "userarea", "safeboot": "safe\nboot", "boot": "boot"}
         for n, o, s in parts:
@@ -131,8 +142,10 @@ def flash_map():
                 ax.text((o + s / 2) / MiB, 0.5, inside[n] + f"\n{s / MiB:.3g} MiB" if s >= 4 * MiB else inside[n],
                         ha="center", va="center", fontsize=9.5 if s >= 4 * MiB else 8,
                         color="#111111" if theme == "dark" else "#ffffff", fontweight="semibold")
-        ax.text((used + (total - used) / 2) / MiB, 0.5, f"unpartitioned\n{(total - used) / MiB:.1f} MiB",
-                ha="center", va="center", fontsize=9.5, color=p["muted"])
+        for o, s in holes:
+            if s >= 1 * MiB:
+                ax.text((o + s / 2) / MiB, 0.5, f"unpartitioned\n{s / MiB:.2f} MiB",
+                        ha="center", va="center", fontsize=8.5, color=p["muted"])
         # small partitions: leader lines below the bar
         small = [("skd", "skd 256K"), ("fsbl", "fsbl 256K"), ("safebootenv", "safebootenv 64K"),
                  ("bootenv", "bootenv 64K")]
@@ -145,7 +158,7 @@ def flash_map():
                         color=p["fg"], arrowprops=dict(arrowstyle="-", color=p["muted"], lw=0.8))
         t0 = start[tail[0]]
         t1 = start[tail[-1]] + sizes[tail[-1]]
-        ax.annotate("brdinfo, license, safelicense,\ncapability (64K each), config 128K",
+        ax.annotate("brdinfo, license, safelicense,\ncapability (64K each), 64K gap, config 128K",
                     xy=((t0 + t1) / 2 / MiB, 0), xytext=(54.0, -0.8), ha="center", fontsize=8.5,
                     color=p["fg"], arrowprops=dict(arrowstyle="-", color=p["muted"], lw=0.8))
         # overlays as brackets above
