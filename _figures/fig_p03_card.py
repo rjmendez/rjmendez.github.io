@@ -106,7 +106,11 @@ def read_mtd():
 def gaps(parts, total):
     """Unpartitioned ranges (offset, size) between and after the partitions."""
     out, end = [], 0
-    for _, o, s in parts:
+    for n, o, s in parts:
+        if s <= 0:
+            raise ValueError(f"partition {n} has size {s}")
+        if o + s > total:
+            raise ValueError(f"partition {n} ends at {o + s:#x}, past the {total:#x} flash")
         if o < end:
             raise ValueError(f"partitions overlap at {o:#x}")
         if o > end:
@@ -134,7 +138,8 @@ def flash_map():
         for n, o, s in parts:
             ax.add_patch(_rect(o / MiB, 0, s / MiB, 1, colors[KIND[n]], p["bg"]))
         for o, s in holes:
-            ax.add_patch(_rect(o / MiB, 0, s / MiB, 1, p["grid"], p["bg"], hatch="//"))
+            ax.add_patch(_rect(o / MiB, 0, s / MiB, 1, p["grid"], p["bg"], hatch="//",
+                               linewidth=0 if s < 1 * MiB else 0.8))
         inside = {"safefpga": "safefpga", "fpga": "fpga", "kernel": "kernel", "rootfs": "rootfs",
                   "userarea": "userarea", "safeboot": "safe\nboot", "boot": "boot"}
         for n, o, s in parts:
@@ -158,7 +163,9 @@ def flash_map():
                         color=p["fg"], arrowprops=dict(arrowstyle="-", color=p["muted"], lw=0.8))
         t0 = start[tail[0]]
         t1 = start[tail[-1]] + sizes[tail[-1]]
-        ax.annotate("brdinfo, license, safelicense,\ncapability (64K each), 64K gap, config 128K",
+        tail_gaps = [g for g in holes if t0 <= g[0] < t1]
+        gap_txt = "".join(f", {g[1] // 1024}K gap" for g in tail_gaps)
+        ax.annotate(f"brdinfo, license, safelicense,\ncapability (64K each){gap_txt}, config 128K",
                     xy=((t0 + t1) / 2 / MiB, 0), xytext=(54.0, -0.8), ha="center", fontsize=8.5,
                     color=p["fg"], arrowprops=dict(arrowstyle="-", color=p["muted"], lw=0.8))
         # overlays as brackets above
@@ -185,9 +192,9 @@ def flash_map():
     return save_mpl("p03-flash-map", draw, figsize=(10, 4.2))
 
 
-def _rect(x, y, w, h, fc, ec, **kw):
+def _rect(x, y, w, h, fc, ec, linewidth=0.8, **kw):
     from matplotlib.patches import Rectangle
-    return Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, linewidth=0.8, **kw)
+    return Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, linewidth=linewidth, **kw)
 
 
 # ---------------------------------------------------------------- Mini-PCI pins
