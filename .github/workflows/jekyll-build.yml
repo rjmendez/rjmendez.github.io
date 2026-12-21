@@ -1,13 +1,10 @@
 name: Jekyll build
 
 on:
-  # Run after bad-pr check
-  workflow_run:
-    workflows: ["Cleanup bad PR"]
-    branches: [main]
-    types:
-      - completed
-      
+  # Build every PR into master (read-only token; was chained to the removed bad-PR workflow and a 'main' branch, so it never ran)
+  pull_request:
+    branches: [master]
+
 permissions:
   contents: read
 
