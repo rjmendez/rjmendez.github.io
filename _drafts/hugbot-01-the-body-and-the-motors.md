@@ -1,7 +1,6 @@
 ---
 layout: single
 title: "Hugbot5000, Part 1: The Body and the Motors"
-date: 2026-12-27 09:00:00 -0500
 permalink: /posts/2026/12/hugbot5000-part-1/
 header:
   og_image: hugbot/og/hugbot5000-part-1.png

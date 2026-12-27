@@ -1,7 +1,6 @@
 ---
 layout: single
 title: "Hugbot5000, Part 5: Eyes, Ears and the Map"
-date: 2026-12-27 09:04:00 -0500
 permalink: /posts/2026/12/hugbot5000-part-5/
 header:
   og_image: hugbot/og/hugbot5000-part-5.png

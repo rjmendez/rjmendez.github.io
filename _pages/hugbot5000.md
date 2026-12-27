@@ -3,6 +3,7 @@ layout: single
 title: "Hugbot5000"
 permalink: /hugbot5000/
 author_profile: true
+published: false
 ---
 
 {% include base_path %}

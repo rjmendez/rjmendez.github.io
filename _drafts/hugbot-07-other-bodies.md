@@ -1,7 +1,6 @@
 ---
 layout: single
 title: "Hugbot5000, Part 7: Other Bodies"
-date: 2026-12-27 09:06:00 -0500
 permalink: /posts/2026/12/hugbot5000-part-7/
 header:
   og_image: hugbot/og/hugbot5000-part-7.png

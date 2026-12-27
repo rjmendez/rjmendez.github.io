@@ -1,7 +1,6 @@
 ---
 layout: single
 title: "Hugbot5000, Part 6: The Ants and How They Are Judged"
-date: 2026-12-27 09:05:00 -0500
 permalink: /posts/2026/12/hugbot5000-part-6/
 header:
   og_image: hugbot/og/hugbot5000-part-6.png

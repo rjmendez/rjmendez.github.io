@@ -1,7 +1,6 @@
 ---
 layout: single
 title: "Hugbot5000, Part 3: Corrections and the Base"
-date: 2026-12-27 09:02:00 -0500
 permalink: /posts/2026/12/hugbot5000-part-3/
 header:
   og_image: hugbot/og/hugbot5000-part-3.png
