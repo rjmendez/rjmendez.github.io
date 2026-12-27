@@ -40,8 +40,8 @@
   <text class="s" x="42" y="350">the beacon the follow chain tracks</text>
   <rect class="chip" x="660" y="40" width="250" height="92" rx="5"/>
   <text class="t" x="672" y="64">Carried RTK rover</text>
-  <text class="s" x="672" y="82">handheld RTK surveyor</text>
-  <text class="s" x="672" y="98">survey, POI and waypoint marks</text>
+  <text class="s" x="672" y="82">GeoPulse, Quectel LC29H-DR</text>
+  <text class="s" x="672" y="98">the target on December 27</text>
   <rect class="chip" x="660" y="292" width="250" height="92" rx="5"/>
   <text class="t" x="672" y="316">Two BMA360 arrays</text>
   <text class="s" x="672" y="334">direction maps of the drive</text>
@@ -59,7 +59,9 @@
   <path class="flow" d="M590 244 L625 244 L625 338 L656 338" marker-end="url(#af)"/>
   <text class="s" x="668" y="262" text-anchor="start">motor and wheel noise</text>
   <text class="s" x="668" y="278" text-anchor="start">RTK track as the answer</text>
-  <text class="s" x="668" y="166" text-anchor="start">marks only, never motion</text>
+  <path class="ctl" d="M700 132 L700 196 L594 196" marker-end="url(#ac)"/>
+  <text class="s" x="712" y="160" text-anchor="start">position via the pool server,</text>
+  <text class="s" x="712" y="176" text-anchor="start">GUIDED targets from the Pi</text>
   <line class="ctl" x1="30" y1="420" x2="70" y2="420"/>
   <text class="s" x="78" y="424">position reports</text>
   <line class="rf" x1="192" y1="420" x2="232" y2="420"/>

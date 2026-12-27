@@ -3,7 +3,7 @@
 Sources: phone_logger.py, ants/ride_along.py, perception/tagged_human_fusion.py and
 docs/rtk-surveyor-contract.md of the robot repo; the running hugbot-tagged-fusion,
 dama-phonelogger and hugbot-teach-repeat units on the Pi; ants/truth_hardware/README.md for the
-carried rover's receiver; Loci investigation bma360-geopulse-calibration-2026-12 for the array
+carried rover's receiver; the flight controller's dataflash log of 2026-12-27 for the follow test; Loci investigation bma360-geopulse-calibration-2026-12 for the array
 headings fitted from the robot's RTK track.
 """
 from __future__ import annotations
@@ -27,8 +27,8 @@ def bodies_svg() -> str:
         "the beacon the follow chain tracks",
     ])
     b += box(660, 40, 250, 92, "Carried RTK rover", [
-        "handheld RTK surveyor",
-        "survey, POI and waypoint marks",
+        "GeoPulse, Quectel LC29H-DR",
+        "the target on December 27",
     ])
     b += box(660, 292, 250, 92, "Two BMA360 arrays", [
         "direction maps of the drive",
@@ -47,7 +47,9 @@ def bodies_svg() -> str:
     b += path("M590 244 L625 244 L625 338 L656 338", "flow", "af")
     b += text(668, 262, "motor and wheel noise", "s")
     b += text(668, 278, "RTK track as the answer", "s")
-    b += text(668, 166, "marks only, never motion", "s")
+    b += path("M700 132 L700 196 L594 196", "ctl", "ac")
+    b += text(712, 160, "position via the pool server,", "s")
+    b += text(712, 176, "GUIDED targets from the Pi", "s")
     b += legend(30, 420, [("ctl", "position reports"), ("rf", "corrections"), ("flow", "sound")])
     return svg(940, 440, b)
 
