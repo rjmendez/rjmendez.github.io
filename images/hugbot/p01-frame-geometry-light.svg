@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c0392b"/></marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2c6cb0"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b8860b"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1a1a1a"/></marker>
+    <marker id="an" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2e7d32"/></marker>
+  </defs>
+  <style>
+    .t{fill:#1a1a1a;font-size:14px;font-weight:600}
+    .s{fill:#555555;font-size:12px}
+    .d{fill:#1a1a1a;font-size:12.5px}
+    .k{fill:#555555;font-size:12px;font-weight:600}
+    .m{fill:#555555;font-size:11.5px;font-family:Consolas, Menlo, monospace}
+    .n{fill:#1a1a1a;font-size:22px;font-weight:600}
+    .board{fill:none;stroke:#9a9a9a;stroke-width:1.4;stroke-dasharray:6 4}
+    .chip{fill:#f7f9fc;stroke:#9a9a9a;stroke-width:1.2}
+    .warm{fill:#fdf8ee;stroke:#b8860b;stroke-width:1.6}
+    .data{stroke:#c0392b;stroke-width:3.2;fill:none}
+    .ctl{stroke:#2c6cb0;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    .rf{stroke:#b8860b;stroke-width:2.4;fill:none;stroke-dasharray:2 5;stroke-linecap:round}
+    .flow{stroke:#1a1a1a;stroke-width:1.4;fill:none}
+    .ok{stroke:#2e7d32;stroke-width:2.4;fill:none}
+    .dim{stroke:#555555;stroke-width:1;fill:none}
+    .off{stroke:#c0392b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+  </style>
+  <text class="k" x="70.0" y="40" text-anchor="start">plan view, 10 px per inch</text>
+  <rect class="chip" x="70.0" y="100.0" width="340.0" height="210.0" rx="3"/>
+  <path class="dim" d="M70.0 78.0 L410.0 78.0 M70.0 73.0 L70.0 83.0 M410.0 73.0 L410.0 83.0"/>
+  <text class="d" x="240.0" y="70.0" text-anchor="middle">34 in (0.864 m)</text>
+  <path class="dim" d="M48.0 100.0 L48.0 310.0 M43.0 100.0 L53.0 100.0 M43.0 310.0 L53.0 310.0"/>
+  <text class="d" x="40.0" y="205.0" text-anchor="middle" transform="rotate(-90 40.0 205.0)">21 in (0.533 m)</text>
+  <path class="dim" stroke-dasharray="3 3" d="M380.0 310.0 A30.0 30.0 0 0 1 410.0 280.0"/>
+  <path class="dim" stroke-dasharray="3 3" d="M100.0 100.0 A30.0 30.0 0 0 1 70.0 130.0"/>
+  <line x1="73.7" y1="129.8" x2="406.3" y2="280.2" stroke="#b8860b" stroke-width="2.4"/>
+  <text class="d" text-anchor="middle" transform="translate(240.0 205.0) rotate(24.3)" y="-9">36.5 in (0.927 m) between antennas</text>
+  <circle cx="406.3" cy="280.2" r="6.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="73.7" cy="129.8" r="6.5" fill="#2c6cb0" stroke="#ffffff" stroke-width="1.5"/>
+  <text class="s" x="116.0" y="124.0" text-anchor="start" fill="#2c6cb0">back-left antenna</text>
+  <text class="s" x="364.0" y="298.0" text-anchor="end" fill="#c0392b">front-right antenna</text>
+  <text class="s" x="410.0" y="332.0" text-anchor="end" fill="#c0392b">the position fix is this antenna</text>
+  <text class="s" x="70.0" y="352.0" text-anchor="start">each antenna is 3 in from its corner (dashed arcs)</text>
+  <path class="flow" d="M424.0 205.0 L460.0 205.0" marker-end="url(#af)"/>
+  <text class="k" x="424.0" y="195.0" text-anchor="start">front</text>
+  <text class="k" x="530.0" y="40" text-anchor="start">heights above ground, same scale</text>
+  <line x1="510.0" y1="400.0" x2="890.0" y2="400.0" stroke="#1a1a1a" stroke-width="1.6"/>
+  <text class="s" x="510.0" y="418.0" text-anchor="start">ground</text>
+  <line x1="530.0" y1="200.0" x2="870.0" y2="200.0" stroke="#1a1a1a" stroke-width="3.2"/>
+  <line class="dim" stroke-dasharray="6 4" x1="530.0" y1="280.0" x2="870.0" y2="280.0"/>
+  <line x1="866.3" y1="200.0" x2="866.3" y2="155.0" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="866.3" cy="155.0" r="6.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="533.7" y1="200.0" x2="533.7" y2="155.0" stroke="#2c6cb0" stroke-width="2"/>
+  <circle cx="533.7" cy="155.0" r="6.5" fill="#2c6cb0" stroke="#ffffff" stroke-width="1.5"/>
+  <text class="d" x="700.0" y="159.0" text-anchor="middle">antennas 24.5 in (0.622 m)</text>
+  <text class="d" x="700.0" y="191.0" text-anchor="middle">top deck 20 in (0.508 m)</text>
+  <text class="d" x="700.0" y="271.0" text-anchor="middle">motors 12 in (0.305 m)</text>
+  <path class="dim" d="M904.0 400.0 L904.0 155.0 M899.0 155.0 L909.0 155.0 M899.0 200.0 L909.0 200.0 M899.0 280.0 L909.0 280.0 M899.0 400.0 L909.0 400.0"/>
+  <path class="flow" d="M824.0 370.0 L862.0 370.0" marker-end="url(#af)"/>
+  <text class="k" x="824.0" y="360.0" text-anchor="start">front</text>
+
+</svg>

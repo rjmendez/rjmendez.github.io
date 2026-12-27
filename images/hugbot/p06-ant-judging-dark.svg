@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff8a7a"/></marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#7cb6ff"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#f0c24b"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#f2f2f2"/></marker>
+    <marker id="an" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#86d98f"/></marker>
+  </defs>
+  <style>
+    .t{fill:#f2f2f2;font-size:14px;font-weight:600}
+    .s{fill:#c9c9c9;font-size:12px}
+    .d{fill:#f2f2f2;font-size:12.5px}
+    .k{fill:#c9c9c9;font-size:12px;font-weight:600}
+    .m{fill:#c9c9c9;font-size:11.5px;font-family:Consolas, Menlo, monospace}
+    .n{fill:#f2f2f2;font-size:22px;font-weight:600}
+    .board{fill:none;stroke:#8a8a8a;stroke-width:1.4;stroke-dasharray:6 4}
+    .chip{fill:#3b3f45;stroke:#8a8a8a;stroke-width:1.2}
+    .warm{fill:#45403a;stroke:#f0c24b;stroke-width:1.6}
+    .data{stroke:#ff8a7a;stroke-width:3.2;fill:none}
+    .ctl{stroke:#7cb6ff;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    .rf{stroke:#f0c24b;stroke-width:2.4;fill:none;stroke-dasharray:2 5;stroke-linecap:round}
+    .flow{stroke:#f2f2f2;stroke-width:1.4;fill:none}
+    .ok{stroke:#86d98f;stroke-width:2.4;fill:none}
+    .dim{stroke:#c9c9c9;stroke-width:1;fill:none}
+    .off{stroke:#ff8a7a;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+  </style>
+  <rect class="chip" x="30" y="40" width="250" height="108" rx="5"/>
+  <text class="t" x="42" y="64">1. Registry</text>
+  <text class="s" x="42" y="82">inputs and label, by source</text>
+  <text class="s" x="42" y="98">and time: label must be another</text>
+  <text class="s" x="42" y="114">sensor or a later epoch</text>
+  <rect class="chip" x="340" y="40" width="250" height="108" rx="5"/>
+  <text class="t" x="352" y="64">2. Shadow</text>
+  <text class="s" x="352" y="82">model value on a shadow topic</text>
+  <text class="s" x="352" y="98">live path keeps the rule value</text>
+  <text class="m" x="352" y="114">"live_refused": "registry_disabled"</text>
+  <rect class="chip" x="650" y="40" width="260" height="108" rx="5"/>
+  <text class="t" x="662" y="64">3. Truth</text>
+  <text class="s" x="662" y="82">rover rows at RTK fixed only</text>
+  <text class="s" x="662" y="98">lever arm from antenna to phone</text>
+  <text class="s" x="662" y="114">phone fix within 350 ms</text>
+  <rect class="warm" x="650" y="216" width="260" height="124" rx="5"/>
+  <text class="t" x="662" y="240">4. Judge</text>
+  <text class="s" x="662" y="258">metric from the registry</text>
+  <text class="s" x="662" y="274">200 records, 20 covered hours</text>
+  <text class="s" x="662" y="290">must beat the rule it replaces</text>
+  <text class="s" x="662" y="306">and the best constant</text>
+  <rect class="chip" x="340" y="216" width="250" height="124" rx="5"/>
+  <text class="t" x="352" y="240">5. Verdict file</text>
+  <text class="s" x="352" y="258">passed, or a list of blockers</text>
+  <text class="s" x="352" y="274">valid for these weights and</text>
+  <text class="s" x="352" y="290">this registry entry only</text>
+  <rect class="chip" x="30" y="216" width="250" height="124" rx="5"/>
+  <text class="t" x="42" y="240">6. Live gate</text>
+  <text class="s" x="42" y="258">enabled in the registry</text>
+  <text class="s" x="42" y="274">environment flag set</text>
+  <text class="s" x="42" y="290">valid verdict, healthy variance</text>
+  <text class="s" x="42" y="306">fresh features</text>
+  <path class="flow" d="M280 94 L336 94" marker-end="url(#af)"/>
+  <path class="flow" d="M590 94 L646 94" marker-end="url(#af)"/>
+  <path class="flow" d="M780 148 L780 212" marker-end="url(#af)"/>
+  <path class="flow" d="M650 278 L594 278" marker-end="url(#af)"/>
+  <path class="flow" d="M340 278 L284 278" marker-end="url(#af)"/>
+  <path class="off" d="M155 216 L155 152"/>
+  <text class="s" x="165" y="188" text-anchor="start" fill="#ff8a7a">no ant has passed</text>
+  <rect x="30" y="372" width="880" height="40" rx="6" fill="#3b3f45" stroke="#8a8a8a"/>
+  <text class="s" x="44" y="397" text-anchor="start">First run on real drive truth, phone position sigma. Mean negative log-likelihood: shipped 4.79, candidate 2.95, constant 3.08. Gate: fail.</text>
+
+</svg>

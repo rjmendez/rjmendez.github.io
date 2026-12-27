@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c0392b"/></marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2c6cb0"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b8860b"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1a1a1a"/></marker>
+    <marker id="an" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2e7d32"/></marker>
+  </defs>
+  <style>
+    .t{fill:#1a1a1a;font-size:14px;font-weight:600}
+    .s{fill:#555555;font-size:12px}
+    .d{fill:#1a1a1a;font-size:12.5px}
+    .k{fill:#555555;font-size:12px;font-weight:600}
+    .m{fill:#555555;font-size:11.5px;font-family:Consolas, Menlo, monospace}
+    .n{fill:#1a1a1a;font-size:22px;font-weight:600}
+    .board{fill:none;stroke:#9a9a9a;stroke-width:1.4;stroke-dasharray:6 4}
+    .chip{fill:#f7f9fc;stroke:#9a9a9a;stroke-width:1.2}
+    .warm{fill:#fdf8ee;stroke:#b8860b;stroke-width:1.6}
+    .data{stroke:#c0392b;stroke-width:3.2;fill:none}
+    .ctl{stroke:#2c6cb0;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    .rf{stroke:#b8860b;stroke-width:2.4;fill:none;stroke-dasharray:2 5;stroke-linecap:round}
+    .flow{stroke:#1a1a1a;stroke-width:1.4;fill:none}
+    .ok{stroke:#2e7d32;stroke-width:2.4;fill:none}
+    .dim{stroke:#555555;stroke-width:1;fill:none}
+    .off{stroke:#c0392b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+  </style>
+  <rect class="chip" x="30" y="120" width="250" height="140" rx="5"/>
+  <text class="t" x="42" y="144">Pixhawk 6X</text>
+  <text class="s" x="42" y="162">ArduPilot Rover, skid steer</text>
+  <text class="m" x="42" y="178">SERVO2, SERVO4  ThrottleLeft</text>
+  <text class="m" x="42" y="194">SERVO1, SERVO3  ThrottleRight</text>
+  <text class="s" x="42" y="210">trim 1500 us, RC pulse out</text>
+  <text class="s" x="42" y="226">no wheel-speed feedback</text>
+  <rect class="chip" x="370" y="30" width="250" height="108" rx="5"/>
+  <text class="t" x="382" y="54">RoboClaw 2x60A, roboclaw_a</text>
+  <text class="s" x="382" y="72">firmware v4.4.8</text>
+  <text class="s" x="382" y="88">main voltage 20.0 to 32.8 V</text>
+  <text class="s" x="382" y="104">M1 left, M2 right; M2 reversed</text>
+  <text class="s" x="382" y="120">front or rear: not established</text>
+  <rect class="chip" x="370" y="290" width="250" height="108" rx="5"/>
+  <text class="t" x="382" y="314">RoboClaw 2x60A, roboclaw_b</text>
+  <text class="s" x="382" y="332">firmware v4.4.8</text>
+  <text class="s" x="382" y="348">main voltage 20.0 to 32.8 V</text>
+  <text class="s" x="382" y="364">M1 left, M2 right; M1 reversed</text>
+  <text class="s" x="382" y="380">front or rear: not established</text>
+  <rect class="chip" x="370" y="176" width="250" height="76" rx="5"/>
+  <text class="t" x="382" y="200">Raspberry Pi 5</text>
+  <text class="s" x="382" y="218">telemetry_logger: current, pack</text>
+  <text class="s" x="382" y="234">voltage, status word, 20 Hz</text>
+  <rect class="chip" x="720" y="40" width="170" height="38" rx="5"/>
+  <text class="t" x="732" y="64" text-anchor="start">left motor</text>
+  <rect class="chip" x="720" y="92" width="170" height="38" rx="5"/>
+  <text class="t" x="732" y="116" text-anchor="start">right motor</text>
+  <rect class="chip" x="720" y="300" width="170" height="38" rx="5"/>
+  <text class="t" x="732" y="324" text-anchor="start">left motor</text>
+  <rect class="chip" x="720" y="352" width="170" height="38" rx="5"/>
+  <text class="t" x="732" y="376" text-anchor="start">right motor</text>
+  <path class="data" d="M280 160 L325 160 L325 84 L366 84" marker-end="url(#ar)"/>
+  <path class="data" d="M280 220 L325 220 L325 344 L366 344" marker-end="url(#ar)"/>
+  <path class="data" d="M620 59 L716 59" marker-end="url(#ar)"/>
+  <path class="data" d="M620 111 L716 111" marker-end="url(#ar)"/>
+  <path class="data" d="M620 319 L716 319" marker-end="url(#ar)"/>
+  <path class="data" d="M620 371 L716 371" marker-end="url(#ar)"/>
+  <path class="ctl" d="M495 138 L495 172" marker-end="url(#ac)"/>
+  <path class="ctl" d="M495 290 L495 256" marker-end="url(#ac)"/>
+  <text class="m" x="505" y="160" text-anchor="start" fill="#2c6cb0">USB serial</text>
+  <text class="m" x="505" y="278" text-anchor="start" fill="#2c6cb0">USB serial</text>
+  <path class="off" d="M805 130 L805 150 L650 150 L650 111"/>
+  <path class="off" d="M805 300 L805 272 L650 272 L650 319"/>
+  <text class="d" x="805" y="216" text-anchor="middle" fill="#c0392b">encoders: not wired</text>
+  <rect x="30" y="418" width="860" height="40" rx="6" fill="#f7f9fc" stroke="#9a9a9a"/>
+  <text class="s" x="44" y="443" text-anchor="start">8S LiFePO4 pack, 29.2 V full. No logic battery, no E-stop pin. Max current 120 A per channel. PWM-mode register (cmd 149): no reply.</text>
+  <line class="data" x1="30" y1="300" x2="70" y2="300"/>
+  <text class="s" x="78" y="304">drive</text>
+  <line class="ctl" x1="122" y1="300" x2="162" y2="300"/>
+  <text class="s" x="170" y="304">telemetry</text>
+
+</svg>
