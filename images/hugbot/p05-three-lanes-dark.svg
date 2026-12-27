@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 454" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff8a7a"/></marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#7cb6ff"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#f0c24b"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#f2f2f2"/></marker>
+    <marker id="an" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#86d98f"/></marker>
+  </defs>
+  <style>
+    .t{fill:#f2f2f2;font-size:14px;font-weight:600}
+    .s{fill:#c9c9c9;font-size:12px}
+    .d{fill:#f2f2f2;font-size:12.5px}
+    .k{fill:#c9c9c9;font-size:12px;font-weight:600}
+    .m{fill:#c9c9c9;font-size:11.5px;font-family:Consolas, Menlo, monospace}
+    .n{fill:#f2f2f2;font-size:22px;font-weight:600}
+    .board{fill:none;stroke:#8a8a8a;stroke-width:1.4;stroke-dasharray:6 4}
+    .chip{fill:#3b3f45;stroke:#8a8a8a;stroke-width:1.2}
+    .warm{fill:#45403a;stroke:#f0c24b;stroke-width:1.6}
+    .data{stroke:#ff8a7a;stroke-width:3.2;fill:none}
+    .ctl{stroke:#7cb6ff;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    .rf{stroke:#f0c24b;stroke-width:2.4;fill:none;stroke-dasharray:2 5;stroke-linecap:round}
+    .flow{stroke:#f2f2f2;stroke-width:1.4;fill:none}
+    .ok{stroke:#86d98f;stroke-width:2.4;fill:none}
+    .dim{stroke:#c9c9c9;stroke-width:1;fill:none}
+    .off{stroke:#ff8a7a;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+  </style>
+  <text class="k" x="30" y="40" text-anchor="start">BRAKE</text>
+  <rect class="chip" x="30" y="50" width="196" height="92" rx="5"/>
+  <text class="t" x="42" y="74">Kinect v2 depth</text>
+  <text class="s" x="42" y="92">on the Pi, 5 Hz</text>
+  <text class="s" x="42" y="108">plus two ToF whiskers</text>
+  <rect class="chip" x="258" y="50" width="196" height="92" rx="5"/>
+  <text class="t" x="270" y="74">Hazard and costmap</text>
+  <text class="s" x="270" y="92">perception service</text>
+  <text class="s" x="270" y="108">local MQTT, port 1884</text>
+  <path class="data" d="M226 96.0 L254 96.0" marker-end="url(#ar)"/>
+  <rect class="chip" x="486" y="50" width="196" height="92" rx="5"/>
+  <text class="t" x="498" y="74">Obstacle bridge</text>
+  <text class="s" x="498" y="92">OBSTACLE_DISTANCE</text>
+  <text class="s" x="498" y="108">stale input: brake</text>
+  <path class="data" d="M454 96.0 L482 96.0" marker-end="url(#ar)"/>
+  <rect class="warm" x="714" y="50" width="196" height="92" rx="5"/>
+  <text class="t" x="726" y="74">Pixhawk 6X proximity</text>
+  <text class="s" x="726" y="92">the only lane that</text>
+  <text class="s" x="726" y="108">reaches the wheels</text>
+  <path class="data" d="M682 96.0 L710 96.0" marker-end="url(#ar)"/>
+  <text class="k" x="30" y="186" text-anchor="start">MAP</text>
+  <rect class="chip" x="30" y="196" width="196" height="92" rx="5"/>
+  <text class="t" x="42" y="220">Stereo camera</text>
+  <text class="s" x="42" y="238">on the Jetson</text>
+  <text class="s" x="42" y="254">2560 x 720, 30 fps</text>
+  <rect class="chip" x="258" y="196" width="196" height="92" rx="5"/>
+  <text class="t" x="270" y="220">Recorder</text>
+  <text class="s" x="270" y="238">3 frames/s while armed</text>
+  <text class="s" x="270" y="254">25,975 frames, 9.32 GB</text>
+  <path class="flow" d="M226 242.0 L254 242.0" marker-end="url(#af)"/>
+  <rect class="chip" x="486" y="196" width="196" height="92" rx="5"/>
+  <text class="t" x="498" y="220">5 cm voxel map</text>
+  <text class="s" x="498" y="238">every 30 minutes</text>
+  <text class="s" x="498" y="254">receiver height only</text>
+  <path class="flow" d="M454 242.0 L482 242.0" marker-end="url(#af)"/>
+  <rect class="chip" x="714" y="196" width="196" height="92" rx="5"/>
+  <text class="t" x="726" y="220">Trail graph</text>
+  <text class="s" x="726" y="238">built from recorded drives</text>
+  <text class="s" x="726" y="254">taught routes for replay</text>
+  <path class="flow" d="M682 242.0 L710 242.0" marker-end="url(#af)"/>
+  <text class="k" x="30" y="332" text-anchor="start">SOUND</text>
+  <rect class="chip" x="30" y="342" width="196" height="92" rx="5"/>
+  <text class="t" x="42" y="366">Mic boards, Kinect mics</text>
+  <text class="s" x="42" y="384">ESP32 boards near 48 kHz</text>
+  <text class="s" x="42" y="400">Kinect 4 mics at 16 kHz</text>
+  <rect class="chip" x="258" y="342" width="196" height="92" rx="5"/>
+  <text class="t" x="270" y="366">Shared-memory rings</text>
+  <text class="s" x="270" y="384">Pi captures, Jetson</text>
+  <text class="s" x="270" y="400">mirrors over Ethernet</text>
+  <path class="flow" d="M226 388.0 L254 388.0" marker-end="url(#af)"/>
+  <rect class="chip" x="486" y="342" width="196" height="92" rx="5"/>
+  <text class="t" x="498" y="366">Bearings and YAMNet</text>
+  <text class="s" x="498" y="384">direction of arrival</text>
+  <text class="s" x="498" y="400">tags above 25 dB contrast</text>
+  <path class="flow" d="M454 388.0 L482 388.0" marker-end="url(#af)"/>
+  <rect class="chip" x="714" y="342" width="196" height="92" rx="5"/>
+  <text class="t" x="726" y="366">MQTT, advisory</text>
+  <text class="s" x="726" y="384">nothing drives on it</text>
+  <text class="s" x="726" y="400">audio deleted by 24 h</text>
+  <path class="flow" d="M682 388.0 L710 388.0" marker-end="url(#af)"/>
+
+</svg>

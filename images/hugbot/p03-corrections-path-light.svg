@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 440" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c0392b"/></marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2c6cb0"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b8860b"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1a1a1a"/></marker>
+    <marker id="an" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2e7d32"/></marker>
+  </defs>
+  <style>
+    .t{fill:#1a1a1a;font-size:14px;font-weight:600}
+    .s{fill:#555555;font-size:12px}
+    .d{fill:#1a1a1a;font-size:12.5px}
+    .k{fill:#555555;font-size:12px;font-weight:600}
+    .m{fill:#555555;font-size:11.5px;font-family:Consolas, Menlo, monospace}
+    .n{fill:#1a1a1a;font-size:22px;font-weight:600}
+    .board{fill:none;stroke:#9a9a9a;stroke-width:1.4;stroke-dasharray:6 4}
+    .chip{fill:#f7f9fc;stroke:#9a9a9a;stroke-width:1.2}
+    .warm{fill:#fdf8ee;stroke:#b8860b;stroke-width:1.6}
+    .data{stroke:#c0392b;stroke-width:3.2;fill:none}
+    .ctl{stroke:#2c6cb0;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    .rf{stroke:#b8860b;stroke-width:2.4;fill:none;stroke-dasharray:2 5;stroke-linecap:round}
+    .flow{stroke:#1a1a1a;stroke-width:1.4;fill:none}
+    .ok{stroke:#2e7d32;stroke-width:2.4;fill:none}
+    .dim{stroke:#555555;stroke-width:1;fill:none}
+    .off{stroke:#c0392b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+  </style>
+  <rect class="chip" x="30" y="150" width="210" height="124" rx="5"/>
+  <text class="t" x="42" y="174">Base station</text>
+  <text class="s" x="42" y="192">UM980 receiver, fixed antenna</text>
+  <text class="s" x="42" y="208">RTKBase, RTCM3</text>
+  <text class="s" x="42" y="224">MSM4 for the radio</text>
+  <text class="s" x="42" y="240">MSM7 for the network</text>
+  <rect class="warm" x="330" y="40" width="230" height="92" rx="5"/>
+  <text class="t" x="342" y="64">mLRS radio pair</text>
+  <text class="s" x="342" y="82">serial at 57600 baud</text>
+  <text class="s" x="342" y="98">MSM4 set: 570 to 890 B/s</text>
+  <rect class="chip" x="330" y="290" width="230" height="92" rx="5"/>
+  <text class="t" x="342" y="314">Network</text>
+  <text class="s" x="342" y="332">RTCM over Wi-Fi</text>
+  <text class="s" x="342" y="348">about 20 kbit/s to the Jetson</text>
+  <rect class="chip" x="650" y="40" width="250" height="92" rx="5"/>
+  <text class="t" x="662" y="64">Raspberry Pi 5</text>
+  <text class="s" x="662" y="82">reassembles RTCM frames</text>
+  <text class="m" x="662" y="98">GPS_RTCM_DATA via mavp2p</text>
+  <rect class="chip" x="650" y="164" width="250" height="92" rx="5"/>
+  <text class="t" x="662" y="188">Pixhawk 6X + UM982</text>
+  <text class="s" x="662" y="206">position and yaw for the EKF</text>
+  <text class="s" x="662" y="222">held RTK fixed about 599 s unfed</text>
+  <rect class="chip" x="650" y="290" width="250" height="92" rx="5"/>
+  <text class="t" x="662" y="314">Jetson Orin Nano</text>
+  <text class="s" x="662" y="332">NEO-M8P on its own UART</text>
+  <text class="s" x="662" y="348">second receiver, 230400 baud</text>
+  <path class="rf" d="M240 190 L285 190 L285 86 L326 86" marker-end="url(#ag)"/>
+  <path class="rf" d="M560 86 L646 86" marker-end="url(#ag)"/>
+  <path class="data" d="M775 132 L775 160" marker-end="url(#ar)"/>
+  <path class="ctl" d="M240 236 L285 236 L285 336 L326 336" marker-end="url(#ac)"/>
+  <path class="ctl" d="M560 336 L646 336" marker-end="url(#ac)"/>
+  <path class="off" d="M560 310 L605 310 L605 210 L646 210"/>
+  <text class="s" x="596" y="258" text-anchor="end" fill="#c0392b">MQTT relay to the UM982:</text>
+  <text class="s" x="596" y="274" text-anchor="end" fill="#c0392b">stopped when Wi-Fi dropped</text>
+  <line class="rf" x1="30" y1="420" x2="70" y2="420"/>
+  <text class="s" x="78" y="424">radio</text>
+  <line class="ctl" x1="122" y1="420" x2="162" y2="420"/>
+  <text class="s" x="170" y="424">network</text>
+  <line class="data" x1="226" y1="420" x2="266" y2="420"/>
+  <text class="s" x="274" y="424">MAVLink to the receiver</text>
+
+</svg>

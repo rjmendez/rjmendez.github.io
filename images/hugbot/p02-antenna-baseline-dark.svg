@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff8a7a"/></marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#7cb6ff"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#f0c24b"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#f2f2f2"/></marker>
+    <marker id="an" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#86d98f"/></marker>
+  </defs>
+  <style>
+    .t{fill:#f2f2f2;font-size:14px;font-weight:600}
+    .s{fill:#c9c9c9;font-size:12px}
+    .d{fill:#f2f2f2;font-size:12.5px}
+    .k{fill:#c9c9c9;font-size:12px;font-weight:600}
+    .m{fill:#c9c9c9;font-size:11.5px;font-family:Consolas, Menlo, monospace}
+    .n{fill:#f2f2f2;font-size:22px;font-weight:600}
+    .board{fill:none;stroke:#8a8a8a;stroke-width:1.4;stroke-dasharray:6 4}
+    .chip{fill:#3b3f45;stroke:#8a8a8a;stroke-width:1.2}
+    .warm{fill:#45403a;stroke:#f0c24b;stroke-width:1.6}
+    .data{stroke:#ff8a7a;stroke-width:3.2;fill:none}
+    .ctl{stroke:#7cb6ff;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    .rf{stroke:#f0c24b;stroke-width:2.4;fill:none;stroke-dasharray:2 5;stroke-linecap:round}
+    .flow{stroke:#f2f2f2;stroke-width:1.4;fill:none}
+    .ok{stroke:#86d98f;stroke-width:2.4;fill:none}
+    .dim{stroke:#c9c9c9;stroke-width:1;fill:none}
+    .off{stroke:#ff8a7a;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+  </style>
+  <text class="k" x="60.0" y="40" text-anchor="start">plan view: what the receiver measures</text>
+  <rect class="chip" x="60.0" y="90.0" width="374.0" height="231.0" rx="3"/>
+  <line class="dim" stroke-dasharray="6 4" x1="64.1" y1="122.7" x2="480.0" y2="122.7"/>
+  <text class="s" x="426.0" y="114.74418498884093" text-anchor="end">vehicle forward</text>
+  <line x1="64.1" y1="122.7" x2="429.9" y2="288.3" stroke="#f0c24b" stroke-width="2.6" marker-end="url(#ag)"/>
+  <path d="M184.1 122.7 A120.0 120.0 0 0 1 173.4 172.2" fill="none" stroke="#f0c24b" stroke-width="1.4"/>
+  <text class="t" x="194.10101809512764" y="154.7441849888409" text-anchor="start" fill="#f0c24b">24.3&#176;</text>
+  <text class="d" text-anchor="middle" transform="translate(287.0 223.5) rotate(24.3)" y="18">baseline, back-left to front-right</text>
+  <circle cx="429.9" cy="288.3" r="6.5" fill="#ff8a7a" stroke="#474747" stroke-width="1.5"/>
+  <circle cx="64.1" cy="122.7" r="6.5" fill="#7cb6ff" stroke="#474747" stroke-width="1.5"/>
+  <text class="s" x="60.0" y="345.0" text-anchor="start">The UM982 reports the compass bearing of the gold line.</text>
+  <text class="s" x="60.0" y="363.0" text-anchor="start">ArduPilot subtracts the angle of GPS1_MB_OFS to get vehicle yaw.</text>
+  <rect class="chip" x="520" y="70" width="370" height="92" rx="5"/>
+  <text class="t" x="532" y="94">Tape, December</text>
+  <text class="d" x="532" y="112">36.5 in between antennas = 0.927 m</text>
+  <text class="d" x="532" y="128">geometry of the two 3 in offsets: 24.3&#176; off the long axis</text>
+  <rect class="chip" x="520" y="182" width="370" height="108" rx="5"/>
+  <text class="t" x="532" y="206">Flight controller, GPS1_MB_OFS</text>
+  <text class="m" x="532" y="224">X +0.813 m   Y +0.394 m   Z 0</text>
+  <text class="d" x="532" y="240">length 0.903 m, 25.9&#176; off the long axis</text>
+  <text class="s" x="532" y="256">from a July measurement of 32 in by 15.5 in</text>
+  <rect class="warm" x="520" y="310" width="370" height="76" rx="5"/>
+  <text class="t" x="532" y="334">Difference</text>
+  <text class="d" x="532" y="352">2.4 cm in length (2.5%), 1.5&#176; in angle</text>
+
+</svg>

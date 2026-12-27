@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 414" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c0392b"/></marker>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2c6cb0"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b8860b"/></marker>
+    <marker id="af" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1a1a1a"/></marker>
+    <marker id="an" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2e7d32"/></marker>
+  </defs>
+  <style>
+    .t{fill:#1a1a1a;font-size:14px;font-weight:600}
+    .s{fill:#555555;font-size:12px}
+    .d{fill:#1a1a1a;font-size:12.5px}
+    .k{fill:#555555;font-size:12px;font-weight:600}
+    .m{fill:#555555;font-size:11.5px;font-family:Consolas, Menlo, monospace}
+    .n{fill:#1a1a1a;font-size:22px;font-weight:600}
+    .board{fill:none;stroke:#9a9a9a;stroke-width:1.4;stroke-dasharray:6 4}
+    .chip{fill:#f7f9fc;stroke:#9a9a9a;stroke-width:1.2}
+    .warm{fill:#fdf8ee;stroke:#b8860b;stroke-width:1.6}
+    .data{stroke:#c0392b;stroke-width:3.2;fill:none}
+    .ctl{stroke:#2c6cb0;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    .rf{stroke:#b8860b;stroke-width:2.4;fill:none;stroke-dasharray:2 5;stroke-linecap:round}
+    .flow{stroke:#1a1a1a;stroke-width:1.4;fill:none}
+    .ok{stroke:#2e7d32;stroke-width:2.4;fill:none}
+    .dim{stroke:#555555;stroke-width:1;fill:none}
+    .off{stroke:#c0392b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+  </style>
+  <rect class="chip" x="30" y="40" width="270" height="124" rx="5"/>
+  <text class="t" x="42" y="64">Place index</text>
+  <text class="m" x="42" y="82">hugbot_places       2,737</text>
+  <text class="m" x="42" y="98">hugbot_places_ir       83</text>
+  <text class="s" x="42" y="114">384-number DINOv3 embeddings</text>
+  <text class="s" x="42" y="130">July 22 to August 18</text>
+  <rect class="warm" x="335" y="40" width="270" height="124" rx="5"/>
+  <text class="t" x="347" y="64">Memory database</text>
+  <text class="m" x="347" y="82">memories            4,822</text>
+  <text class="s" x="347" y="98">SQLite, first row July 21</text>
+  <text class="s" x="347" y="114">last row October 24</text>
+  <text class="s" x="347" y="130">4,686 are broadcasts from peers</text>
+  <rect class="chip" x="640" y="40" width="270" height="124" rx="5"/>
+  <text class="t" x="652" y="64">Documents</text>
+  <text class="m" x="652" y="82">hugbot5000_docs       348</text>
+  <text class="s" x="652" y="98">chunks of the robot's own docs</text>
+  <text class="s" x="652" y="114">768-number embeddings</text>
+  <rect class="chip" x="30" y="220" width="270" height="108" rx="5"/>
+  <text class="t" x="42" y="244">Qdrant</text>
+  <text class="s" x="42" y="262">vector store, one container</text>
+  <text class="s" x="42" y="278">six collections, one empty</text>
+  <rect class="chip" x="335" y="220" width="270" height="108" rx="5"/>
+  <text class="t" x="347" y="244">Peer server and bridge</text>
+  <text class="s" x="347" y="262">one container, version 0.2.4</text>
+  <text class="s" x="347" y="278">bridge timer: 0 memories to send</text>
+  <rect class="chip" x="640" y="220" width="270" height="108" rx="5"/>
+  <text class="t" x="652" y="244">Models</text>
+  <text class="s" x="652" y="262">nomic-embed-text in Ollama</text>
+  <text class="s" x="652" y="278">bge-reranker-v2-m3 on the GPU,</text>
+  <text class="s" x="652" y="294">stopped while the robot is armed</text>
+  <path class="flow" d="M165 164 L165 216" marker-end="url(#af)"/>
+  <path class="flow" d="M470 164 L470 216" marker-end="url(#af)"/>
+  <path class="flow" d="M775 164 L775 216" marker-end="url(#af)"/>
+  <rect x="30" y="356" width="880" height="40" rx="6" fill="#f7f9fc" stroke="#9a9a9a"/>
+  <text class="s" x="44" y="381" text-anchor="start">Still on timers: place enrichment and the context bridge. Still served: the place-map page and the map viewer.</text>
+
+</svg>

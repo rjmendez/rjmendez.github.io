@@ -1,0 +1,9 @@
+# Rows per calendar month, read on the Jetson 2026-12-27. memories = the SQLite memory table by
+# created_at; places = the hugbot_places Qdrant collection by capture time.
+month,memories,places
+2026-07,144,1460
+2026-08,850,1277
+2026-09,1492,0
+2026-10,2336,0
+2026-11,0,0
+2026-12,0,0
